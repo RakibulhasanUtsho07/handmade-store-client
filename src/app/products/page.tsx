@@ -41,6 +41,7 @@ export default function ProductsPage() {
         </nav>
 
         <div className="header-account-links">
+          <Link className="header-signin" href="/cart">Your bag</Link>
           <Link className="header-signin" href="/login">
             Sign in
           </Link>

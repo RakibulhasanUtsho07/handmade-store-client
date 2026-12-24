@@ -6,6 +6,15 @@ export const metadata: Metadata = {
   description: "Sign in to your Kaaru account and return to the pieces made with care.",
 };
 
-export default function LoginPage() {
-  return <AuthScreen mode="login" />;
+function safeReturnPath(value?: string): string {
+  return value === "/cart" || value === "/checkout" ? value : "/";
+}
+
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>;
+}) {
+  const params = await searchParams;
+  return <AuthScreen mode="login" redirectTo={safeReturnPath(params.next)} />;
 }

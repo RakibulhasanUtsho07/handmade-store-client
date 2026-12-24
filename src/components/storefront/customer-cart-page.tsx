@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { getCurrentUser } from "@/lib/auth-api";
+import { AuthApiError, getCurrentUser } from "@/lib/auth-api";
 import {
   clearCustomerCart,
   getCustomerCart,
@@ -78,7 +78,10 @@ export default function CustomerCartPage() {
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted || (error instanceof Error && error.name === "AbortError")) return;
-        if (!(error instanceof ShoppingApiError) || error.status === 401 || error.status === 403) {
+        if (
+          (error instanceof AuthApiError || error instanceof ShoppingApiError) &&
+          (error.status === 401 || error.status === 403)
+        ) {
           setRequiresSignIn(true);
         }
         setLoadError(error instanceof Error ? error.message : "Your bag could not be loaded.");

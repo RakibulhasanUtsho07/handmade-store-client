@@ -11,6 +11,16 @@ export interface AuthUser {
   role: AccountRole;
 }
 
+export class AuthApiError extends Error {
+  readonly status: number;
+
+  constructor(status: number, message: string) {
+    super(message);
+    this.name = "AuthApiError";
+    this.status = status;
+  }
+}
+
 interface ApiEnvelope<T> {
   success?: boolean;
   message?: string;
@@ -89,7 +99,7 @@ export async function getCurrentUser(): Promise<AuthUser> {
       headers: { Accept: "application/json" },
     });
   } catch {
-    throw new Error("The authentication service is unavailable.");
+    throw new AuthApiError(0, "The authentication service is unavailable.");
   }
 
   let result: ApiEnvelope<{ user: AuthUser }>;
@@ -97,11 +107,11 @@ export async function getCurrentUser(): Promise<AuthUser> {
   try {
     result = (await response.json()) as ApiEnvelope<{ user: AuthUser }>;
   } catch {
-    throw new Error("The authentication service returned an unexpected response.");
+    throw new AuthApiError(response.status, "The authentication service returned an unexpected response.");
   }
 
   if (!response.ok || result.success !== true || !result.data?.user) {
-    throw new Error(result.message || "Your session has expired.");
+    throw new AuthApiError(response.status, result.message || "Your session has expired.");
   }
 
   return result.data.user;

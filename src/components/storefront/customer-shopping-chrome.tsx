@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import styles from "./customer-shopping.module.css";
 
@@ -15,7 +16,7 @@ export function ShoppingChrome({
   children,
   note = "GOOD THINGS, MADE BY PEOPLE.",
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   note?: string;
 }) {
   return (

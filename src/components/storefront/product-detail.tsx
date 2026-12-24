@@ -152,7 +152,7 @@ function ReviewCard({ review }: { review: ProductReview }) {
   );
 }
 
-export default function ProductDetail({ productId }: { productId: string }) {
+function ProductDetailContent({ productId }: { productId: string }) {
   const [product, setProduct] = useState<StoreProduct | null>(null);
   const [relatedProducts, setRelatedProducts] = useState<StoreProduct[]>([]);
   const [reviews, setReviews] = useState<ProductReview[]>([]);
@@ -174,21 +174,6 @@ export default function ProductDetail({ productId }: { productId: string }) {
 
   useEffect(() => {
     const controller = new AbortController();
-
-    setIsLoading(true);
-    setPageError("");
-    setProduct(null);
-    setRelatedProducts([]);
-    setReviews([]);
-    setReviewTotal(0);
-    setReviewPage(1);
-    setHasMoreReviews(false);
-    setReviewError("");
-    setIsLoadingReviews(false);
-    setIsLoadingInitialReviews(true);
-    setRequiresCustomerLogin(false);
-    setBagMessage("");
-    setBagError("");
 
     getPublicProduct(productId, controller.signal)
       .then((result) => {
@@ -375,7 +360,7 @@ export default function ProductDetail({ productId }: { productId: string }) {
         <div className="product-detail-not-found">
           <span className="product-detail-error-mark" aria-hidden="true">✳</span>
           <p className="eyebrow">A LITTLE DETOUR</p>
-          <h1>We couldn't find<br /><em>that piece.</em></h1>
+          <h1>We couldn&apos;t find<br /><em>that piece.</em></h1>
           <p>{pageError || "It may have been moved or is no longer available."}</p>
           <Link href="/products" className="button-dark">
             Browse all pieces <span aria-hidden="true">↗</span>
@@ -441,7 +426,7 @@ export default function ProductDetail({ productId }: { productId: string }) {
               unoptimized
               sizes="(max-width: 760px) 100vw, 54vw"
             />
-            <span className="product-detail-image-index">KAARU / THE MAKER'S EDIT</span>
+            <span className="product-detail-image-index">KAARU / THE MAKER&apos;S EDIT</span>
             <span className="product-detail-image-caption">ONE PIECE. ITS OWN STORY.</span>
           </div>
           <p className="product-image-credit">
@@ -573,7 +558,7 @@ export default function ProductDetail({ productId }: { productId: string }) {
           </h2>
         </div>
         <div className="product-story-copy">
-          <span className="product-story-index">THE MAKER'S DESCRIPTION</span>
+          <span className="product-story-index">THE MAKER&apos;S DESCRIPTION</span>
           <p>{product.description}</p>
         </div>
       </section>
@@ -737,4 +722,9 @@ export default function ProductDetail({ productId }: { productId: string }) {
       </footer>
     </main>
   );
+}
+
+
+export default function ProductDetail({ productId }: { productId: string }) {
+  return <ProductDetailContent key={productId} productId={productId} />;
 }

@@ -6,8 +6,8 @@ import type { FormEvent } from "react";
 import {
   loginCustomer,
   registerCustomer,
-} from "@/lib/auth-api";
-import type { AuthUser } from "@/lib/auth-api";
+} from "../../lib/auth-api";
+import type { AuthUser } from "../../lib/auth-api";
 
 type AuthMode = "login" | "register";
 
@@ -126,7 +126,7 @@ export default function AuthScreen({ mode }: AuthScreenProps) {
         <aside className="auth-visual" aria-label="A craftsperson shaping a clay vessel">
           <div className="visual-topline">
             <BrandMark light />
-            <span className="visual-edition">THE MAKER'S EDITION&nbsp; / &nbsp;NO. 01</span>
+            <span className="visual-edition">THE MAKER&apos;S EDITION&nbsp; / &nbsp;NO. 01</span>
           </div>
 
           <div className="visual-copy">
@@ -191,7 +191,7 @@ export default function AuthScreen({ mode }: AuthScreenProps) {
             {registered ? (
               <div className="auth-result" role="status">
                 <span className="result-seal" aria-hidden="true">✓</span>
-                <p className="eyebrow">YOU'RE ON THE LIST</p>
+                <p className="eyebrow">YOU&apos;RE ON THE LIST</p>
                 <h1>Welcome to <em>kaaru.</em></h1>
                 <p className="result-copy">
                   Your account has been created. Sign in with your new details to start your journey.
@@ -206,7 +206,7 @@ export default function AuthScreen({ mode }: AuthScreenProps) {
                 <p className="eyebrow">SESSION SECURELY ESTABLISHED</p>
                 <h1>Good to see you, <em>{firstName}.</em></h1>
                 <p className="result-copy">
-                  You're signed in. Your account is ready for the next part of the journey.
+                  You&apos;re signed in. Your account is ready for the next part of the journey.
                 </p>
                 <Link className="primary-button" href="/">
                   Return to kaaru <span aria-hidden="true">↗</span>
@@ -331,7 +331,7 @@ export default function AuthScreen({ mode }: AuthScreenProps) {
 
                   {isRegister && (
                     <p className="password-note">
-                      Keep it personal: use a password you don't use elsewhere.
+                      Keep it personal: use a password you don&apos;t use elsewhere.
                     </p>
                   )}
                 </form>

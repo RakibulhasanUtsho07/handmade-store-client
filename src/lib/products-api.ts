@@ -40,6 +40,8 @@ export interface ProductListQuery {
   limit?: number;
   search?: string;
   category?: string;
+  minPrice?: number;
+  maxPrice?: number;
   sort?: ProductSort;
 }
 
@@ -59,6 +61,14 @@ export async function listPublicProducts(
 
   if (query.category?.trim()) {
     params.set("category", query.category.trim().toLowerCase());
+  }
+
+  if (query.minPrice !== undefined) {
+    params.set("minPrice", query.minPrice.toFixed(2));
+  }
+
+  if (query.maxPrice !== undefined) {
+    params.set("maxPrice", query.maxPrice.toFixed(2));
   }
 
   let response: Response;

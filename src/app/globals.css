@@ -7555,3 +7555,184 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Payment callback result uses the verified order record. */
+.payment-result-wrap {
+  display: grid;
+  min-height: min(720px, calc(100svh - 205px));
+  place-items: center;
+  padding: 66px 22px;
+}
+
+.payment-result-card {
+  display: flex;
+  width: min(760px, 100%);
+  min-height: 440px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 58px clamp(22px, 6vw, 70px);
+  border: 1px solid var(--orders-line);
+  background: rgba(250, 248, 242, 0.76);
+  text-align: center;
+  animation: orders-rise-in 600ms ease-out both;
+}
+
+.payment-result-symbol {
+  display: inline-grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  margin-bottom: 27px;
+  border: 1px solid rgba(166, 94, 67, 0.35);
+  border-radius: 50%;
+  color: var(--orders-rust);
+  font-family: var(--serif);
+  font-size: 25px;
+}
+
+.payment-result-symbol.is-success {
+  border-color: rgba(70, 84, 65, 0.35);
+  color: var(--orders-olive);
+}
+
+.payment-result-card > .orders-kicker {
+  justify-content: center;
+}
+
+.payment-result-card h1 {
+  margin: 19px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(47px, 7vw, 76px);
+  font-weight: 400;
+  letter-spacing: -0.07em;
+  line-height: 0.94;
+}
+
+.payment-result-card h1 em {
+  color: var(--orders-rust);
+  font-weight: 400;
+}
+
+.payment-result-description {
+  max-width: 490px;
+  margin: 21px 0 0;
+  color: #77796f;
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.payment-result-details {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 30px;
+  border: 1px solid var(--orders-line);
+  background: rgba(245, 243, 236, 0.55);
+  text-align: left;
+}
+
+.payment-result-details > div {
+  display: grid;
+  min-height: 70px;
+  align-content: center;
+  gap: 8px;
+  padding: 14px 18px;
+}
+
+.payment-result-details > div:nth-child(odd) {
+  border-right: 1px solid var(--orders-line);
+}
+
+.payment-result-details > div:nth-child(n + 3) {
+  border-top: 1px solid var(--orders-line);
+}
+
+.payment-result-details strong {
+  color: var(--orders-ink);
+  font-size: 10px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.payment-result-status--paid {
+  color: #50694a !important;
+}
+
+.payment-result-status--failed,
+.payment-result-status--refund_due {
+  color: #a26043 !important;
+}
+
+.payment-result-disclaimer {
+  max-width: 510px;
+  margin: 19px 0 0;
+  color: #8a8c82;
+  font-size: 8px;
+  line-height: 1.8;
+}
+
+.payment-result-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 19px;
+  margin-top: 22px;
+}
+
+.payment-result-actions .orders-primary-link {
+  margin-top: 0;
+}
+
+.payment-result-actions .orders-secondary-link {
+  margin-top: 0;
+}
+
+.payment-result-retry {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid rgba(37, 43, 35, 0.28);
+  background: transparent;
+  color: var(--orders-ink);
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.payment-result-retry:hover {
+  border-color: var(--orders-ink);
+  background: rgba(37, 43, 35, 0.04);
+}
+
+@media (max-width: 560px) {
+  .payment-result-wrap {
+    min-height: 580px;
+    padding: 35px 18px;
+  }
+
+  .payment-result-card {
+    min-height: 400px;
+    padding: 42px 18px;
+  }
+
+  .payment-result-card h1 {
+    font-size: clamp(45px, 12vw, 61px);
+  }
+
+  .payment-result-details > div {
+    min-height: 66px;
+    padding: 12px;
+  }
+
+  .payment-result-details strong {
+    font-size: 9px;
+  }
+
+  .payment-result-actions {
+    flex-direction: column;
+    gap: 13px;
+  }
+}

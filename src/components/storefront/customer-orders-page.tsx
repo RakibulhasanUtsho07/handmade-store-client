@@ -69,7 +69,7 @@ function formatDateTime(value?: string): string {
 }
 
 function formatLabel(value: string): string {
-  return value.replaceAll("_", " ").replace(/\\b\\w/g, (letter) => letter.toUpperCase());
+  return value.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
 function BrandMark() {
@@ -211,6 +211,7 @@ function ShipmentPanel({
 
 function OrderCard({
   order,
+  now,
   index,
   expanded,
   onToggle,
@@ -224,6 +225,7 @@ function OrderCard({
   shipmentError,
 }: {
   order: CustomerOrder;
+  now: number | null;
   index: number;
   expanded: boolean;
   onToggle: () => void;
@@ -237,14 +239,19 @@ function OrderCard({
   shipmentError: string;
 }) {
   const placedAt = order.statusHistory[0]?.at;
+  const expiresAtTimestamp = new Date(order.expiresAt).getTime();
+  const hasPendingPayment =
+    order.status === "pending" && order.payment.status === "pending";
   const canPay =
-    order.status === "pending" &&
-    order.payment.status === "pending" &&
-    new Date(order.expiresAt).getTime() > Date.now();
+    now !== null &&
+    hasPendingPayment &&
+    Number.isFinite(expiresAtTimestamp) &&
+    expiresAtTimestamp > now;
   const isExpired =
-    order.status === "pending" &&
-    order.payment.status === "pending" &&
-    new Date(order.expiresAt).getTime() <= Date.now();
+    now !== null &&
+    hasPendingPayment &&
+    Number.isFinite(expiresAtTimestamp) &&
+    expiresAtTimestamp <= now;
   const canCancel = order.status === "pending";
   const totalQuantity = order.items.reduce((total, item) => total + item.quantity, 0);
 
@@ -414,6 +421,18 @@ export default function CustomerOrdersPage() {
   const [payingOrderId, setPayingOrderId] = useState<string | null>(null);
   const [cancellingOrderId, setCancellingOrderId] = useState<string | null>(null);
   const [actionErrors, setActionErrors] = useState<Record<string, string>>({});
+  const [currentTime, setCurrentTime] = useState<number | null>(null);
+
+  useEffect(() => {
+    const updateCurrentTime = () => setCurrentTime(Date.now());
+    const initialTimeoutId = window.setTimeout(updateCurrentTime, 0);
+    const intervalId = window.setInterval(updateCurrentTime, 1000);
+
+    return () => {
+      window.clearTimeout(initialTimeoutId);
+      window.clearInterval(intervalId);
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -673,6 +692,7 @@ export default function CustomerOrdersPage() {
                   <OrderCard
                     key={order.id}
                     order={order}
+                    now={currentTime}
                     index={index}
                     expanded={expandedOrderId === order.id}
                     onToggle={() => toggleOrder(order.id)}

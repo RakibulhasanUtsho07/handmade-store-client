@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   useEffect,
+  useRef,
   useState,
 } from "react";
 
@@ -162,6 +163,9 @@ export default function ProductDetail({ productId }: { productId: string }) {
   const [pageError, setPageError] = useState("");
   const [reviewError, setReviewError] = useState("");
   const [isLoadingReviews, setIsLoadingReviews] = useState(false);
+  const [isLoadingInitialReviews, setIsLoadingInitialReviews] = useState(true);
+  const currentProductIdRef = useRef(productId);
+  currentProductIdRef.current = productId;
   const [quantity, setQuantity] = useState(1);
   const [isAddingToBag, setIsAddingToBag] = useState(false);
   const [bagMessage, setBagMessage] = useState("");
@@ -181,6 +185,8 @@ export default function ProductDetail({ productId }: { productId: string }) {
     setHasMoreReviews(false);
     setReviewError("");
     setIsLoadingReviews(false);
+    setIsLoadingInitialReviews(true);
+    setRequiresCustomerLogin(false);
     setBagMessage("");
     setBagError("");
 
@@ -208,6 +214,7 @@ export default function ProductDetail({ productId }: { productId: string }) {
             setHasMoreReviews(
               reviewResult.pagination.page < reviewResult.pagination.totalPages,
             );
+            setIsLoadingInitialReviews(false);
           })
           .catch((error: unknown) => {
             if (error instanceof Error && error.name === "AbortError") {
@@ -219,6 +226,7 @@ export default function ProductDetail({ productId }: { productId: string }) {
                 ? error.message
                 : "Reviews are unavailable right now.",
             );
+            setIsLoadingInitialReviews(false);
           });
 
         void listPublicProducts(
@@ -308,10 +316,15 @@ export default function ProductDetail({ productId }: { productId: string }) {
 
     try {
       const nextPage = reviewPage + 1;
-      const result = await getProductReviews(product.id, {
+      const requestedProductId = product.id;
+      const result = await getProductReviews(requestedProductId, {
         page: nextPage,
         limit: 3,
       });
+
+      if (currentProductIdRef.current !== requestedProductId) {
+        return;
+      }
 
       setReviews((current) => [...current, ...result.reviews]);
       setReviewPage(result.pagination.page);
@@ -320,13 +333,17 @@ export default function ProductDetail({ productId }: { productId: string }) {
         result.pagination.page < result.pagination.totalPages,
       );
     } catch (error) {
-      setReviewError(
-        error instanceof Error
-          ? error.message
-          : "More reviews could not be loaded.",
-      );
+      if (currentProductIdRef.current === product.id) {
+        setReviewError(
+          error instanceof Error
+            ? error.message
+            : "More reviews could not be loaded.",
+        );
+      }
     } finally {
-      setIsLoadingReviews(false);
+      if (currentProductIdRef.current === product.id) {
+        setIsLoadingReviews(false);
+      }
     }
   }
 
@@ -593,7 +610,12 @@ export default function ProductDetail({ productId }: { productId: string }) {
           </div>
         </div>
 
-        {reviewError && reviews.length === 0 ? (
+        {isLoadingInitialReviews ? (
+          <div className="product-reviews-loading" aria-live="polite">
+            <span className="product-reviews-loading-mark" aria-hidden="true">✳</span>
+            <p>Gathering customer notes…</p>
+          </div>
+        ) : reviewError && reviews.length === 0 ? (
           <div className="product-reviews-empty" role="status">
             <p>{reviewError}</p>
           </div>

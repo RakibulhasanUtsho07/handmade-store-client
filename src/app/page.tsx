@@ -34,7 +34,7 @@ export default function Home() {
         <BrandMark />
 
         <nav className="storefront-nav" aria-label="Main navigation">
-          <a href="#collection">Shop pieces</a>
+          <Link href="/products">Shop all</Link>
           <a href="#our-approach">Why handmade</a>
           <a href="#our-note">Our note</a>
         </nav>

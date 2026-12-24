@@ -3,8 +3,6 @@ import type { ReactNode } from "react";
 
 import styles from "./customer-shopping.module.css";
 
-import styles from "./customer-shopping.module.css";
-
 export function ShoppingBrand() {
   return (
     <Link className={styles.brand} href="/" aria-label="Kaaru home">

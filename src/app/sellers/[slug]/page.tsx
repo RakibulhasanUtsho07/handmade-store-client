@@ -13,5 +13,5 @@ export default async function SellerStorefrontPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  return <PublicSellerStorefrontPage slug={slug} />;
+  return <PublicSellerStorefrontPage key={slug} slug={slug} />;
 }

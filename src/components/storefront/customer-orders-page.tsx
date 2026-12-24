@@ -404,6 +404,7 @@ export default function CustomerOrdersPage() {
   const [orders, setOrders] = useState<CustomerOrder[]>([]);
   const [pagination, setPagination] = useState({ page: 1, limit: PAGE_SIZE, total: 0, totalPages: 0 });
   const [isLoadingOrders, setIsLoadingOrders] = useState(false);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [ordersError, setOrdersError] = useState("");
   const [loadMoreError, setLoadMoreError] = useState("");
   const [retryCount, setRetryCount] = useState(0);
@@ -446,6 +447,7 @@ export default function CustomerOrdersPage() {
 
     const controller = new AbortController();
     setIsLoadingOrders(true);
+    setIsLoadingMore(false);
     setOrdersError("");
     setLoadMoreError("");
     setExpandedOrderId(null);
@@ -514,10 +516,11 @@ export default function CustomerOrdersPage() {
   }, [isLoadingOrders, pagination.total]);
 
   async function loadMore() {
-    if (isLoadingOrders || pagination.page >= pagination.totalPages) return;
+    if (isLoadingOrders || isLoadingMore || pagination.page >= pagination.totalPages) return;
 
     const nextPage = pagination.page + 1;
     setLoadMoreError("");
+    setIsLoadingMore(true);
 
     try {
       const result = await listCustomerOrders({
@@ -532,6 +535,8 @@ export default function CustomerOrdersPage() {
       setPagination(result.pagination);
     } catch (error) {
       setLoadMoreError(error instanceof Error ? error.message : "More orders could not be loaded.");
+    } finally {
+      setIsLoadingMore(false);
     }
   }
 
@@ -692,8 +697,9 @@ export default function CustomerOrdersPage() {
             {!isLoadingOrders && !ordersError && pagination.page < pagination.totalPages && (
               <div className="orders-load-more">
                 {loadMoreError && <p role="alert">{loadMoreError}</p>}
-                <button type="button" onClick={() => void loadMore()}>
-                  Show more orders <span aria-hidden="true">↓</span>
+                <button type="button" onClick={() => void loadMore()} disabled={isLoadingMore}>
+                  {isLoadingMore ? "Gathering more orders…" : "Show more orders"}
+                  <span aria-hidden="true">{isLoadingMore ? "…" : "↓"}</span>
                 </button>
               </div>
             )}

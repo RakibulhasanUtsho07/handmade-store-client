@@ -227,6 +227,7 @@ export default function Home() {
 
           <div className="footer-link-column">
             <span className="footer-label">YOUR KAARU ACCOUNT</span>
+            <Link href="/orders">My orders</Link>
             <Link href="/login">Sign in</Link>
             <Link href="/register">Create an account</Link>
           </div>

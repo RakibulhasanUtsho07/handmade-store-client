@@ -8,7 +8,20 @@ export const metadata: Metadata = {
 };
 
 function safeReturnPath(value?: string): string {
-  return value === "/cart" || value === "/checkout" ? value : "/";
+  if (value === "/cart" || value === "/orders") return value;
+  if (!value) return "/";
+
+  try {
+    const target = new URL(value, "https://kaaru.invalid");
+    if (target.origin !== "https://kaaru.invalid") return "/";
+    if (target.pathname === "/checkout") {
+      const orderId = target.searchParams.get("orderId");
+      return orderId && /^[0-9a-fA-F]{24}$/.test(orderId) ? "/checkout?orderId=" + orderId : "/checkout";
+    }
+  } catch {
+    return "/";
+  }
+  return "/";
 }
 
 function AuthFallback() {

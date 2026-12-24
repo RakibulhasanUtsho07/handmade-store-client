@@ -638,7 +638,7 @@ export default function CustomerOrdersPage() {
           {user ? (
             <>
               <span>{user.name}</span>
-              <button className="orders-header-shop" type="button" onClick={() => void handleSignOut()} disabled={isSigningOut}>
+              <button className="orders-header-shop" style={{ border: 0, background: "transparent", cursor: isSigningOut ? "wait" : "pointer", font: "inherit" }} type="button" onClick={() => void handleSignOut()} disabled={isSigningOut}>
                 {isSigningOut ? "Signing out…" : "Sign out"}
               </button>
             </>

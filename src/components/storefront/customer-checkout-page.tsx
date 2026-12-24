@@ -243,7 +243,7 @@ export default function CustomerCheckoutPage({
             <span className={styles.emptyMark} aria-hidden="true">✳</span>
             <h2>A customer account comes first.</h2>
             <p>{authError || "Sign in with your customer account to continue to checkout."}</p>
-            <Link className={styles.primaryButton} href="/login?next=%2Fcheckout">Sign in to continue <span>↗</span></Link>
+            <Link className={styles.primaryButton} href={"/login?next=" + encodeURIComponent(initialOrderId && /^[0-9a-fA-F]{24}$/.test(initialOrderId) ? "/checkout?orderId=" + initialOrderId : "/checkout")}>Sign in to continue <span>↗</span></Link>
           </div>
         ) : loadError ? (
           <div className={styles.accessState} role="alert">

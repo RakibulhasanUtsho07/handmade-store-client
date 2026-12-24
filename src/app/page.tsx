@@ -40,6 +40,7 @@ export default function Home() {
         </nav>
 
         <div className="header-account-links">
+          <Link className="header-signin" href="/orders">My orders</Link>
           <Link className="header-signin" href="/login">
             Sign in
           </Link>

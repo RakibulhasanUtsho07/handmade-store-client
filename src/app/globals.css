@@ -4760,3 +4760,46 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+.product-reviews-loading {
+  display: flex;
+  min-height: 205px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.product-reviews-loading-mark {
+  color: #a26043;
+  font-size: 20px;
+  animation: product-review-turn 2.4s linear infinite;
+}
+
+.product-reviews-loading p {
+  margin: 12px 0 0;
+  color: #8a8d82;
+  font-family: var(--serif);
+  font-size: 14px;
+  font-style: italic;
+}
+
+@keyframes product-review-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 520px) {
+  .product-reviews-loading {
+    min-height: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-reviews-loading-mark {
+    animation: none;
+  }
+}

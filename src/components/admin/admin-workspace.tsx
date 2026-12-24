@@ -89,6 +89,7 @@ interface PayoutRecord {
   method: string;
   accountName: string;
   accountNumberMasked: string;
+  accountNumber?: string;
   bankName: string | null;
   note: string | null;
   status: string;
@@ -958,7 +959,7 @@ export default function AdminWorkspace({ section }: AdminWorkspaceProps) {
           <div className="admin-detail-grid">
             <div><span>Destination</span><strong>{words(selectedPayout.method)}</strong></div>
             <div><span>Account name</span><strong>{selectedPayout.accountName}</strong></div>
-            <div><span>Account number</span><strong>{selectedPayout.accountNumberMasked}</strong></div>
+            <div><span>Destination account</span><strong className="admin-mono">{selectedPayout.accountNumber ?? selectedPayout.accountNumberMasked}</strong></div>
             <div><span>Bank</span><strong>{selectedPayout.bankName ?? "—"}</strong></div>
             <div><span>Request status</span><strong><Status value={selectedPayout.status} /></strong></div>
             <div><span>Transfer reference</span><strong className="admin-mono">{selectedPayout.payoutReference ?? "Not recorded"}</strong></div>
@@ -1003,7 +1004,7 @@ export default function AdminWorkspace({ section }: AdminWorkspaceProps) {
           <Metric label="Available" value={(inventorySummary?.inStock ?? 0).toLocaleString("en-BD")} note="Products with stock above zero" mark="✓" />
           <Metric label="Low stock" value={(inventorySummary?.lowStock ?? 0).toLocaleString("en-BD")} note={"Between 1 and " + threshold + " units" } mark="!" />
           <Metric label="Out of stock" value={(inventorySummary?.outOfStock ?? 0).toLocaleString("en-BD")} note="Products with no units remaining" mark="—" />
-          <Metric label="Units on hand" value={(inventorySummary?.totalUnits ?? 0).toLocaleString("en-BD")} note={"Estimated stock value " + money(inventorySummary?.stockValue ?? 0)} mark="▦" />
+          <Metric label="Units on hand" value={(inventorySummary?.totalUnits ?? 0).toLocaleString("en-BD")} note={"Listed-price value " + money(inventorySummary?.stockValue ?? 0)} mark="▦" />
         </div>
         <div className="admin-toolbar">
           <SearchBox value={searchDraft} onChange={setSearchDraft} onSubmit={submitSearch} placeholder="Search pieces, categories or makers" />

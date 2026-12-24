@@ -78,7 +78,7 @@ export default function CustomerCartPage() {
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted || (error instanceof Error && error.name === "AbortError")) return;
-        if (error instanceof ShoppingApiError && (error.status === 401 || error.status === 403)) {
+        if (!(error instanceof ShoppingApiError) || error.status === 401 || error.status === 403) {
           setRequiresSignIn(true);
         }
         setLoadError(error instanceof Error ? error.message : "Your bag could not be loaded.");
@@ -195,6 +195,11 @@ export default function CustomerCartPage() {
                     const isBusy = busyProductId === item.productId;
                     const lineTotal = product ? product.price * item.quantity : 0;
                     const safeImage = product?.imageUrl || "";
+                    const itemDescription = !product || item.availability === "unavailable"
+                      ? "This item can no longer be ordered. Remove it to continue."
+                      : item.availability === "insufficient_stock"
+                        ? "Only " + product.stock + (product.stock === 1 ? " piece is" : " pieces are") + " currently available."
+                        : "Made by an independent maker. Ready for its next home.";
 
                     return (
                       <article className={styles.cartItem} key={item.productId}>
@@ -209,19 +214,13 @@ export default function CustomerCartPage() {
                         <div className={styles.itemCopy}>
                           <span className={styles.itemMeta}>{product ? formatCategory(product.category) : "NO LONGER AVAILABLE"}</span>
                           <h2 className={styles.itemTitle}>{product?.name || "This piece is no longer available"}</h2>
-                          <p className={styles.itemDescription}>
-                            {unavailable
-                              ? "This item can no longer be ordered. Remove it to continue."
-                              : insufficient
-                                ? "Only " + product.stock + (product.stock === 1 ? " piece is" : " pieces are") + " currently available."
-                                : "Made by an independent maker. Ready for its next home."}
-                          </p>
+                          <p className={styles.itemDescription}>{itemDescription}</p>
                           <span className={styles.availability + ((unavailable || insufficient) ? " " + styles.availabilityWarning : "")}>
                             {unavailable ? "Unavailable" : insufficient ? "Quantity needs attention" : "Available to order"}
                           </span>
 
                           <div className={styles.itemControls}>
-                            {!unavailable && product && (
+                            {!unavailable && product && product.stock > 0 && (
                               <div className={styles.quantityControl} aria-label={"Quantity for " + product.name}>
                                 <button
                                   className={styles.quantityButton}
@@ -282,7 +281,7 @@ export default function CustomerCartPage() {
                   <strong>{formatPrice(cart.subtotal)}</strong>
                 </div>
                 <Link
-                  className={styles.primaryButton}
+                  className={styles.primaryButton + (!canCheckout ? " " + styles.disabledLink : "")}
                   href="/checkout"
                   aria-disabled={!canCheckout}
                   onClick={(event) => { if (!canCheckout) event.preventDefault(); }}

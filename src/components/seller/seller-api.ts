@@ -52,5 +52,5 @@ export async function sellerRequest<T>(
     );
   }
 
-  return envelope.data;
+  return envelope.data as T;
 }

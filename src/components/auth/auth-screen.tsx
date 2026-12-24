@@ -208,8 +208,11 @@ export default function AuthScreen({ mode }: AuthScreenProps) {
                 <p className="result-copy">
                   You&apos;re signed in. Your account is ready for the next part of the journey.
                 </p>
-                <Link className="primary-button" href="/">
-                  Return to kaaru <span aria-hidden="true">↗</span>
+                <Link
+                  className="primary-button"
+                  href={activeUser.role === "seller" ? "/seller" : "/"}
+                >
+                  {activeUser.role === "seller" ? "Open your seller studio" : "Return to kaaru"} <span aria-hidden="true">↗</span>
                 </Link>
               </div>
             ) : (

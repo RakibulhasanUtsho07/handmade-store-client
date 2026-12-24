@@ -7,17 +7,7 @@ export const metadata: Metadata = {
 };
 
 function safeReturnPath(value?: string): string {
-  if (
-    !value ||
-    !value.startsWith("/") ||
-    value.startsWith("//") ||
-    value.includes("\\") ||
-    value.includes("://")
-  ) {
-    return "/";
-  }
-
-  return value;
+  return value === "/cart" || value === "/checkout" ? value : "/";
 }
 
 export default async function RegisterPage({

@@ -13,6 +13,7 @@ type AuthMode = "login" | "register";
 
 interface AuthScreenProps {
   mode: AuthMode;
+  redirectTo?: string;
 }
 
 function BrandMark({ light = false }: { light?: boolean }) {
@@ -48,7 +49,7 @@ function passwordByteLength(value: string): number {
   return new TextEncoder().encode(value).length;
 }
 
-export default function AuthScreen({ mode }: AuthScreenProps) {
+export default function AuthScreen({ mode, redirectTo = "/" }: AuthScreenProps) {
   const isRegister = mode === "register";
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -172,14 +173,14 @@ export default function AuthScreen({ mode }: AuthScreenProps) {
               <p className="eyebrow">{isRegister ? "AN OPEN INVITATION" : "YOUR PLACE IS HERE"}</p>
               <nav className="auth-switch" aria-label="Account">
                 <Link
-                  href="/login"
+                  href={redirectTo === "/" ? "/login" : "/login?next=" + encodeURIComponent(redirectTo)}
                   className={!isRegister ? "auth-switch-link is-active" : "auth-switch-link"}
                   aria-current={!isRegister ? "page" : undefined}
                 >
                   Sign in
                 </Link>
                 <Link
-                  href="/register"
+                  href={redirectTo === "/" ? "/register" : "/register?next=" + encodeURIComponent(redirectTo)}
                   className={isRegister ? "auth-switch-link is-active" : "auth-switch-link"}
                   aria-current={isRegister ? "page" : undefined}
                 >
@@ -196,7 +197,7 @@ export default function AuthScreen({ mode }: AuthScreenProps) {
                 <p className="result-copy">
                   Your account has been created. Sign in with your new details to start your journey.
                 </p>
-                <Link className="primary-button" href="/login">
+                <Link className="primary-button" href={redirectTo === "/" ? "/login" : "/login?next=" + encodeURIComponent(redirectTo)}>
                   Continue to sign in <span aria-hidden="true">↗</span>
                 </Link>
               </div>
@@ -210,9 +211,9 @@ export default function AuthScreen({ mode }: AuthScreenProps) {
                 </p>
                 <Link
                   className="primary-button"
-                  href={activeUser.role === "seller" ? "/seller" : "/"}
+                  href={activeUser.role === "seller" ? "/seller" : redirectTo}
                 >
-                  {activeUser.role === "seller" ? "Open your seller studio" : "Return to kaaru"} <span aria-hidden="true">↗</span>
+                  {activeUser.role === "seller" ? "Open your seller studio" : redirectTo === "/cart" ? "Return to your bag" : redirectTo === "/checkout" ? "Continue to checkout" : "Return to kaaru"} <span aria-hidden="true">↗</span>
                 </Link>
               </div>
             ) : (

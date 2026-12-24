@@ -7736,3 +7736,14 @@ html {
     gap: 13px;
   }
 }
+
+@media (max-width: 760px) {
+  .storefront-header .header-account-links a[href="/orders"] {
+    display: none;
+  }
+}
+
+.orders-load-more button:disabled {
+  cursor: wait;
+  opacity: 0.58;
+}

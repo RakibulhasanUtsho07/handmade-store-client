@@ -280,7 +280,9 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
 
   const fieldValue = (name: string): string => String(form[name] ?? "");
   const pageKey = user ? [user.id, section, productId ?? ""].join(":") : "";
-  const isPageLoading = loading || (user !== null && loadedPageKey !== pageKey);
+  const isPageLoading =
+    section !== "product-new" &&
+    (loading || (user !== null && loadedPageKey !== pageKey));
 
   useEffect(() => {
     let active = true;
@@ -374,8 +376,6 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
           sellerRequest<{ payouts: Payout[]; pagination: any }>("/api/sellers/me/payouts?page=1&limit=50"),
         ]);
         setData({ earnings: summary.earnings, payouts: payouts.payouts, pagination: payouts.pagination });
-      } else {
-        setData({});
       }
     } catch (error) {
       setPageError(error instanceof Error ? error.message : "We could not load this part of your studio.");
@@ -386,9 +386,9 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
   }, [section, productId]);
 
   useEffect(() => {
-    if (!user) return;
+    if (!user || section === "product-new") return;
     void loadPage(user.id);
-  }, [user, loadPage]);
+  }, [user, section, loadPage]);
 
   const refresh = async () => {
     if (!user) return;

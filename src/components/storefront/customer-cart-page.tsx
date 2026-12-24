@@ -90,7 +90,7 @@ export default function CustomerCartPage() {
   }, [retryCount]);
 
   async function changeQuantity(item: CartItem, nextQuantity: number) {
-    if (!item.product || busyProductId) return;
+    if (!item.product || busyProductId || isClearing) return;
     setBusyProductId(item.productId);
     setActionError("");
     try {
@@ -104,7 +104,7 @@ export default function CustomerCartPage() {
   }
 
   async function removeItem(item: CartItem) {
-    if (busyProductId) return;
+    if (busyProductId || isClearing) return;
     setBusyProductId(item.productId);
     setActionError("");
     try {
@@ -192,7 +192,7 @@ export default function CustomerCartPage() {
                     const product = item.product;
                     const unavailable = !product || item.availability === "unavailable";
                     const insufficient = item.availability === "insufficient_stock";
-                    const hasBusyAction = busyProductId !== null;
+                    const hasBusyAction = busyProductId !== null || isClearing;
                     const isActiveItem = busyProductId === item.productId;
                     const lineTotal = product ? product.price * item.quantity : 0;
                     const safeImage = product?.imageUrl || "";

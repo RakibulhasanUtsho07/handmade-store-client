@@ -211,9 +211,9 @@ export default function AuthScreen({ mode, redirectTo = "/" }: AuthScreenProps) 
                 </p>
                 <Link
                   className="primary-button"
-                  href={activeUser.role === "seller" ? "/seller" : redirectTo}
+                  href={activeUser.role === "seller" ? "/seller" : activeUser.role === "customer" ? redirectTo : "/"}
                 >
-                  {activeUser.role === "seller" ? "Open your seller studio" : redirectTo === "/cart" ? "Return to your bag" : redirectTo === "/checkout" ? "Continue to checkout" : "Return to kaaru"} <span aria-hidden="true">↗</span>
+                  {activeUser.role === "seller" ? "Open your seller studio" : activeUser.role === "customer" && redirectTo === "/cart" ? "Return to your bag" : activeUser.role === "customer" && redirectTo === "/checkout" ? "Continue to checkout" : "Return to kaaru"} <span aria-hidden="true">↗</span>
                 </Link>
               </div>
             ) : (

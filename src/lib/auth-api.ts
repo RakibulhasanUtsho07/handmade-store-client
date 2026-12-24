@@ -19,7 +19,7 @@ interface ApiEnvelope<T> {
 
 async function post<T>(
   path: string,
-  payload: Record<string, string>
+  payload: object
 ): Promise<T> {
   let response: Response;
 
@@ -92,7 +92,13 @@ export async function getCurrentUser(): Promise<AuthUser> {
     throw new Error("The authentication service is unavailable.");
   }
 
-  const result = (await response.json()) as ApiEnvelope<{ user: AuthUser }>;
+  let result: ApiEnvelope<{ user: AuthUser }>;
+
+  try {
+    result = (await response.json()) as ApiEnvelope<{ user: AuthUser }>;
+  } catch {
+    throw new Error("The authentication service returned an unexpected response.");
+  }
 
   if (!response.ok || result.success !== true || !result.data?.user) {
     throw new Error(result.message || "Your session has expired.");

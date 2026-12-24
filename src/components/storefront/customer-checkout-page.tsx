@@ -14,6 +14,7 @@ import {
 import {
   createCustomerPaymentSession,
   getCustomerOrder,
+  OrdersApiError,
   type CustomerOrder,
 } from "@/lib/orders-api";
 import { ShoppingChrome } from "./customer-shopping-chrome";
@@ -52,7 +53,7 @@ function OrderComplete({
   return (
     <div className={styles.orderComplete}>
       <span className={styles.completeSymbol} aria-hidden="true">{isPaid ? "✓" : isUnderReview ? "…" : "✳"}</span>
-      <p className={styles.kicker} style={{ justifyContent: "center" }}>YOUR ORDER IS IN THE JOURNAL</p>
+      <p className={styles.kicker + " " + styles.centeredKicker}>YOUR ORDER IS IN THE JOURNAL</p>
       <h2>{isPaid ? "That’s safely on its way." : isUnderReview ? "A little more checking." : "One lovely step away."}</h2>
       <p>
         {isPaid
@@ -134,7 +135,10 @@ export default function CustomerCheckoutPage({
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted || (error instanceof Error && error.name === "AbortError")) return;
-        if (error instanceof ShoppingApiError && (error.status === 401 || error.status === 403)) {
+        if (
+          (!(error instanceof ShoppingApiError) && !(error instanceof OrdersApiError)) ||
+          ((error instanceof ShoppingApiError || error instanceof OrdersApiError) && (error.status === 401 || error.status === 403))
+        ) {
           setRequiresSignIn(true);
         }
         setLoadError(error instanceof Error ? error.message : "Checkout could not be prepared.");

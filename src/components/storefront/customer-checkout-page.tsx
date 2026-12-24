@@ -49,27 +49,53 @@ function OrderComplete({
 }) {
   const isPaid = order.payment.status === "paid";
   const isUnderReview = order.payment.status === "under_review";
+  const isRefundDue = order.payment.status === "refund_due";
+  const isRefunded = order.payment.status === "refunded";
+  const isPaymentFailed = order.payment.status === "failed";
+  const canStartPayment = order.status === "pending" && order.payment.status === "pending";
 
   return (
     <div className={styles.orderComplete}>
-      <span className={styles.completeSymbol} aria-hidden="true">{isPaid ? "✓" : isUnderReview ? "…" : "✳"}</span>
+      <span className={styles.completeSymbol} aria-hidden="true">{isPaid ? "✓" : isUnderReview ? "…" : isRefunded ? "↗" : "✳"}</span>
       <p className={styles.kicker + " " + styles.centeredKicker}>YOUR ORDER IS IN THE JOURNAL</p>
-      <h2>{isPaid ? "That’s safely on its way." : isUnderReview ? "A little more checking." : "One lovely step away."}</h2>
+      <h2>
+        {isPaid
+          ? "That’s safely on its way."
+          : isUnderReview
+            ? "A little more checking."
+            : isRefundDue
+              ? "A refund is being arranged."
+              : isRefunded
+                ? "The payment has been returned."
+                : isPaymentFailed
+                  ? "Payment wasn’t completed."
+                  : canStartPayment
+                    ? "One lovely step away."
+                    : "Your order status has changed."}
+      </h2>
       <p>
         {isPaid
           ? "Your payment has been verified. You can follow the order and delivery updates from My Orders."
           : isUnderReview
-            ? "The payment has been received for review. Please check its status in My Orders before trying again."
-            : "Your order has been created and its pieces are reserved. Complete the secure payment step to confirm it with the maker."}
+            ? "The payment has been received for review. Please check its status in My Orders before taking another payment step."
+            : isRefundDue
+              ? "The store has recorded a refund due for this order. Open My Orders for the latest refund and order updates."
+              : isRefunded
+                ? "The store has recorded the refund. You can review the final order and payment history from My Orders."
+                : isPaymentFailed
+                  ? "The store has recorded an unsuccessful payment. Review your order history before starting another order."
+                  : canStartPayment
+                    ? "Your order has been created and its pieces are reserved. Complete the secure payment step to confirm it with the maker."
+                    : "The order is no longer waiting for payment. Check My Orders for the latest details."}
       </p>
       <span className={styles.orderReference}>ORDER #{order.id.toUpperCase()}</span>
 
-      {paymentError && !isPaid && !isUnderReview && (
+      {paymentError && canStartPayment && (
         <p className={styles.inlineError} role="alert">{paymentError}</p>
       )}
 
       <div className={styles.completeActions}>
-        {!isPaid && !isUnderReview && order.payment.status === "pending" && (
+        {canStartPayment && (
           <button className={styles.primaryButton} type="button" disabled={isStartingPayment} onClick={onPay}>
             {isStartingPayment ? "Connecting to payment…" : "Continue to secure payment"} <span>↗</span>
           </button>

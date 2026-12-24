@@ -1131,6 +1131,8 @@ html {
 .storefront-nav a:hover::after {
   transform: scaleX(1);
 }
+.catalog-nav-active { color: var(--ink) !important; }
+.catalog-nav-active::after { transform: scaleX(1) !important; }
 
 .header-account-links {
   display: flex;

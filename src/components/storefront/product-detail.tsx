@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import RoleAwareHeader from "./role-aware-header";
 import {
   useEffect,
   useRef,
@@ -343,21 +344,7 @@ function ProductDetailContent({ productId }: { productId: string }) {
           <p>Good things, made by people.</p>
           <span className="announcement-side">MADE TO BE LIVED WITH</span>
         </div>
-        <header className="storefront-header">
-          <BrandMark />
-          <nav className="storefront-nav" aria-label="Main navigation">
-            <Link href="/products">Shop all</Link>
-            <Link href="/">Our home</Link>
-          </nav>
-          <div className="header-account-links">
-            <Link className="header-signin" href="/cart">Your bag</Link>
-            <Link className="header-signin" href="/orders">My orders</Link>
-            <Link className="header-signin" href="/login">Sign in</Link>
-            <Link className="header-join" href="/register">
-              Create an account <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-        </header>
+        <RoleAwareHeader />
         <div className="product-detail-not-found">
           <span className="product-detail-error-mark" aria-hidden="true">✳</span>
           <p className="eyebrow">A LITTLE DETOUR</p>
@@ -393,21 +380,7 @@ function ProductDetailContent({ productId }: { productId: string }) {
         <span className="announcement-side">MADE TO BE LIVED WITH</span>
       </div>
 
-      <header className="storefront-header">
-        <BrandMark />
-        <nav className="storefront-nav" aria-label="Main navigation">
-          <Link href="/products">Shop all</Link>
-          <Link href="/#our-approach">Why handmade</Link>
-          <Link href="/#our-note">Our note</Link>
-        </nav>
-        <div className="header-account-links">
-          <Link className="header-signin" href="/cart">Your bag</Link>
-          <Link className="header-signin" href="/login">Sign in</Link>
-          <Link className="header-join" href="/register">
-            Create an account <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
-      </header>
+      <RoleAwareHeader />
 
       <div className="product-detail-breadcrumb">
         <Link href="/">Home</Link>
@@ -706,9 +679,10 @@ function ProductDetailContent({ productId }: { productId: string }) {
           </div>
 
           <div className="footer-link-column">
-            <span className="footer-label">YOUR KAARU ACCOUNT</span>
-            <Link href="/login">Sign in</Link>
-            <Link href="/register">Create an account</Link>
+            <span className="footer-label">FIND YOUR WAY</span>
+            <Link href="/products">Shop all pieces</Link>
+            <Link href="/#our-approach">Why handmade</Link>
+            <Link href="/#our-note">Our note</Link>
           </div>
 
           <div className="footer-last-note">

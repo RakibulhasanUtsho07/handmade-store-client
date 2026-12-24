@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
-import { getCurrentUser } from "@/lib/auth-api";
+import { getCurrentUser, logoutCurrentUser } from "@/lib/auth-api";
 import type { AuthUser } from "@/lib/auth-api";
 import { sellerRequest } from "@/components/seller/seller-api";
 
@@ -274,6 +274,7 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
   const [search, setSearch] = useState("");
   const [payoutRequestKey, setPayoutRequestKey] = useState("");
   const [minimumDeliveryDate, setMinimumDeliveryDate] = useState("");
+  const [isSigningOut, setIsSigningOut] = useState(false);
 
   useEffect(() => {
     const task = window.setTimeout(() => {
@@ -288,6 +289,18 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
 
     return () => window.clearTimeout(task);
   }, []);
+
+  async function handleSignOut() {
+    if (isSigningOut) return;
+    setIsSigningOut(true);
+    try {
+      await logoutCurrentUser();
+      window.location.assign("/");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "We could not sign you out. Please try again.");
+      setIsSigningOut(false);
+    }
+  }
 
   const changeField = (name: string, value: string) => {
     setForm((current) => ({ ...current, [name]: value }));
@@ -909,7 +922,7 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
       <div className="seller-main">
         <header className="seller-topbar">
           <div><span className="seller-topbar-overline">KAARU / SELLER STUDIO</span><span className="seller-topbar-breadcrumb">{meta.eyebrow}</span></div>
-          <div className="seller-topbar-user"><span className="seller-avatar">{user.name.trim().slice(0, 1).toUpperCase()}</span><span><strong>{user.name}</strong><small>Seller account</small></span><Link href="/" aria-label="Return to marketplace" title="Return to marketplace">↗</Link></div>
+          <div className="seller-topbar-user"><span className="seller-avatar">{user.name.trim().slice(0, 1).toUpperCase()}</span><span><strong>{user.name}</strong><small>Seller account</small></span><Link href="/" aria-label="Return to marketplace" title="Return to marketplace">↗</Link><button type="button" onClick={() => void handleSignOut()} disabled={isSigningOut} className="seller-text-link" style={{border:0,background:"transparent",cursor:"pointer",font:"inherit"}}>{isSigningOut ? "Signing out…" : "Sign out"}</button></div>
         </header>
         <main className="seller-content">
           <div className="seller-page-heading"><div><span className="seller-kicker">{meta.eyebrow}</span><h1>{meta.title}</h1><p>{meta.description}</p></div>{headerAction}</div>

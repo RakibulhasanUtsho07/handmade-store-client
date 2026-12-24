@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import FeaturedCollection from "@/components/storefront/featured-collection";
+import RoleAwareHeader from "@/components/storefront/role-aware-header";
 
 export const metadata: Metadata = {
   title: "Kaaru — Handmade for everyday",
@@ -30,26 +31,7 @@ export default function Home() {
         <span className="announcement-side">MADE TO BE LIVED WITH</span>
       </div>
 
-      <header className="storefront-header">
-        <BrandMark />
-
-        <nav className="storefront-nav" aria-label="Main navigation">
-          <Link href="/products">Shop all</Link>
-          <a href="#our-approach">Why handmade</a>
-          <a href="#our-note">Our note</a>
-        </nav>
-
-        <div className="header-account-links">
-          <Link className="header-signin" href="/cart">Your bag</Link>
-          <Link className="header-signin" href="/orders">My orders</Link>
-          <Link className="header-signin" href="/login">
-            Sign in
-          </Link>
-          <Link className="header-join" href="/register">
-            Create an account <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
-      </header>
+      <RoleAwareHeader />
 
       <section className="storefront-hero" aria-labelledby="hero-title">
         <div className="hero-copy">
@@ -227,10 +209,10 @@ export default function Home() {
           </div>
 
           <div className="footer-link-column">
-            <span className="footer-label">YOUR KAARU ACCOUNT</span>
-            <Link href="/orders">My orders</Link>
-            <Link href="/login">Sign in</Link>
-            <Link href="/register">Create an account</Link>
+            <span className="footer-label">FIND YOUR WAY</span>
+            <Link href="/products">Shop all pieces</Link>
+            <Link href="#our-approach">Why handmade</Link>
+            <Link href="#our-note">Our note</Link>
           </div>
 
           <div className="footer-last-note">

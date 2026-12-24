@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import styles from "./customer-shopping.module.css";
+import RoleAwareHeader from "./role-aware-header";
 
 export function ShoppingBrand() {
   return (
@@ -27,18 +28,7 @@ export function ShoppingChrome({
         <span className={styles.announcementSide}>MADE TO BE LIVED WITH</span>
       </div>
 
-      <header className={styles.header}>
-        <ShoppingBrand />
-        <nav className={styles.nav} aria-label="Main navigation">
-          <Link href="/products">Shop all</Link>
-          <Link href="/#our-approach">Why handmade</Link>
-          <Link href="/orders">My orders</Link>
-        </nav>
-        <div className={styles.headerActions}>
-          <Link className={styles.headerCart} href="/cart">Your bag <span aria-hidden="true">↗</span></Link>
-          <Link className={styles.headerAccount} href="/login">Sign in</Link>
-        </div>
-      </header>
+      <RoleAwareHeader variant="shopping" />
 
       {children}
 
@@ -52,7 +42,7 @@ export function ShoppingChrome({
             <span>TAKE ANOTHER LOOK</span>
             <Link href="/products">Shop pieces</Link>
             <Link href="/cart">Your bag</Link>
-            <Link href="/orders">My orders</Link>
+            <Link href="/#our-approach">Why handmade</Link>
           </div>
           <div className={styles.footerNote}>
             <span>A MARKETPLACE FOR HANDMADE</span>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import ProductCatalog from "../../components/storefront/product-catalog";
+import RoleAwareHeader from "@/components/storefront/role-aware-header";
 
 export const metadata: Metadata = {
   title: "All pieces | Kaaru",
@@ -29,27 +30,7 @@ export default function ProductsPage() {
         <span className="announcement-side">EST. FOR THE EVERYDAY</span>
       </div>
 
-      <header className="storefront-header">
-        <BrandMark />
-
-        <nav className="storefront-nav" aria-label="Main navigation">
-          <Link className="catalog-nav-active" href="/products" aria-current="page">
-            Shop all
-          </Link>
-          <Link href="/#our-approach">Our approach</Link>
-          <Link href="/#our-note">The Kaaru note</Link>
-        </nav>
-
-        <div className="header-account-links">
-          <Link className="header-signin" href="/cart">Your bag</Link>
-          <Link className="header-signin" href="/login">
-            Sign in
-          </Link>
-          <Link className="header-join" href="/register">
-            Join Kaaru <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
-      </header>
+      <RoleAwareHeader active="shop" />
 
       <section className="catalog-intro" aria-labelledby="catalog-page-title">
         <div className="catalog-breadcrumb">
@@ -110,9 +91,10 @@ export default function ProductsPage() {
           </div>
 
           <div className="footer-link-column">
-            <span className="footer-label">YOUR ACCOUNT</span>
-            <Link href="/login">Sign in</Link>
-            <Link href="/register">Create an account</Link>
+            <span className="footer-label">FIND YOUR WAY</span>
+            <Link href="/products">Shop all pieces</Link>
+            <Link href="/#our-approach">Why handmade</Link>
+            <Link href="/#our-note">The Kaaru note</Link>
           </div>
 
           <div className="footer-last-note">

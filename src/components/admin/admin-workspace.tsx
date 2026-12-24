@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
-import { getCurrentUser } from "@/lib/auth-api";
+import { getCurrentUser, logoutCurrentUser } from "@/lib/auth-api";
 import type { AuthUser } from "@/lib/auth-api";
 
 type AdminSection = "overview" | "users" | "payments" | "refunds" | "payouts" | "inventory";
@@ -406,6 +406,19 @@ export default function AdminWorkspace({ section }: AdminWorkspaceProps) {
   const [selectedPayout, setSelectedPayout] = useState<PayoutRecord | null>(null);
   const [actionNote, setActionNote] = useState("Reviewed by the Kaaru marketplace team.");
   const [payoutReference, setPayoutReference] = useState("");
+  const [isSigningOut, setIsSigningOut] = useState(false);
+
+  async function handleSignOut() {
+    if (isSigningOut) return;
+    setIsSigningOut(true);
+    try {
+      await logoutCurrentUser();
+      window.location.assign("/");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "We could not sign you out. Please try again.");
+      setIsSigningOut(false);
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -1099,6 +1112,9 @@ export default function AdminWorkspace({ section }: AdminWorkspaceProps) {
           <div className="admin-topbar-right">
             <span className="admin-live-indicator"><i /> Live workspace</span>
             <Link href="/" className="admin-store-link">View storefront <span aria-hidden="true">↗</span></Link>
+            <button className="admin-button admin-button--quiet" type="button" onClick={() => void handleSignOut()} disabled={isSigningOut}>
+              {isSigningOut ? "Signing out…" : "Sign out"}
+            </button>
           </div>
         </header>
 

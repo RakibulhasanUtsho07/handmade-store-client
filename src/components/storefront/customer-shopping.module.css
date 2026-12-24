@@ -1204,8 +1204,10 @@
 @media (max-width: 760px) {
   .header { min-height: 72px; grid-template-columns: auto 1fr; gap: 16px; }
   .nav { display: none; }
-  .headerActions { gap: 14px; }
-  .headerAccount { display: none; }
+  .headerActions { gap: 10px; flex-wrap: wrap; }
+  .headerIdentity { display: none; }
+  .headerSignOut { min-height: 30px; padding: 0 8px; }
+  .headerAccount { display: inline-flex; }
   .brand { font-size: 29px; }
   .content { width: calc(100% - 40px); padding-top: 43px; }
   .introRow { display: block; margin-bottom: 30px; }

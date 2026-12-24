@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
-import { getCurrentUser, type AuthUser } from "@/lib/auth-api";
+import { getCurrentUser, logoutCurrentUser, type AuthUser } from "@/lib/auth-api";
 import {
   cancelCustomerOrder,
   createCustomerPaymentSession,
@@ -423,6 +423,21 @@ export default function CustomerOrdersPage() {
   const [cancellingOrderId, setCancellingOrderId] = useState<string | null>(null);
   const [actionErrors, setActionErrors] = useState<Record<string, string>>({});
   const [currentTime, setCurrentTime] = useState<number | null>(null);
+  const [isSigningOut, setIsSigningOut] = useState(false);
+  const [logoutError, setLogoutError] = useState("");
+
+  async function handleSignOut() {
+    if (isSigningOut) return;
+    setIsSigningOut(true);
+    setLogoutError("");
+    try {
+      await logoutCurrentUser();
+      window.location.assign("/");
+    } catch (error) {
+      setLogoutError(error instanceof Error ? error.message : "We could not sign you out. Please try again.");
+      setIsSigningOut(false);
+    }
+  }
 
   useEffect(() => {
     const updateCurrentTime = () => setCurrentTime(Date.now());
@@ -441,11 +456,11 @@ export default function CustomerOrdersPage() {
     getCurrentUser()
       .then((currentUser) => {
         if (!active) return;
+        setUser(currentUser);
         if (currentUser.role !== "customer") {
-          setAuthError("My Orders is available with a customer account.");
+          setAuthError("My Orders is available with a customer account. Sign out to switch accounts.");
           return;
         }
-        setUser(currentUser);
       })
       .catch(() => {
         if (active) {
@@ -462,7 +477,7 @@ export default function CustomerOrdersPage() {
   }, []);
 
   useEffect(() => {
-    if (!user) return;
+    if (!user || user.role !== "customer") return;
 
     const controller = new AbortController();
     setIsLoadingOrders(true);
@@ -620,11 +635,19 @@ export default function CustomerOrdersPage() {
           <span aria-current="page">My orders</span>
         </nav>
         <div className="orders-header-account">
-          {user ? <span>{user.name}</span> : <Link href="/login">Sign in</Link>}
+          {user ? (
+            <>
+              <span>{user.name}</span>
+              <button className="orders-header-shop" type="button" onClick={() => void handleSignOut()} disabled={isSigningOut}>
+                {isSigningOut ? "Signing out…" : "Sign out"}
+              </button>
+            </>
+          ) : <Link href="/login?next=%2Forders">Sign in</Link>}
           <Link className="orders-header-shop" href="/#collection">Continue shopping <span aria-hidden="true">↗</span></Link>
         </div>
       </header>
 
+      {logoutError ? <p role="alert" style={{margin:0,padding:"9px 5vw",background:"#f6ece7",color:"#8a4239",fontSize:10,textAlign:"right"}}>{logoutError}</p> : null}
       <section className="orders-hero">
         <div className="orders-hero-copy">
           <p className="orders-kicker"><span /> A RECORD OF YOUR KAARU FINDS</p>
@@ -660,8 +683,8 @@ export default function CustomerOrdersPage() {
             <h3>Your order journal is just for you.</h3>
             <p>{authError}</p>
             <div>
-              <Link className="orders-primary-link" href="/login">Sign in to continue <span aria-hidden="true">↗</span></Link>
-              <Link className="orders-secondary-link" href="/register">Create an account</Link>
+              <Link className="orders-primary-link" href="/login?next=%2Forders">Sign in to continue <span aria-hidden="true">↗</span></Link>
+              <Link className="orders-secondary-link" href="/register?next=%2Forders">Create an account</Link>
             </div>
           </div>
         ) : (

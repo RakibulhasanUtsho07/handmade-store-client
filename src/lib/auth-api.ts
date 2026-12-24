@@ -88,6 +88,34 @@ export async function loginCustomer(input: {
   return data.user;
 }
 
+export async function logoutCurrentUser(): Promise<void> {
+  let response: Response;
+  try {
+    response = await fetch(API_ROOT + "/api/auth/logout", {
+      method: "POST",
+      credentials: "include",
+      cache: "no-store",
+      headers: { Accept: "application/json" },
+    });
+  } catch {
+    throw new AuthApiError(0, "The authentication service is unavailable. Please try again.");
+  }
+  if (response.status === 401) return;
+
+  let result: ApiEnvelope<unknown>;
+  try {
+    result = (await response.json()) as ApiEnvelope<unknown>;
+  } catch {
+    throw new AuthApiError(response.status, "The authentication service returned an unexpected response.");
+  }
+  if (!response.ok || result.success !== true) {
+    throw new AuthApiError(
+      response.status,
+      typeof result.message === "string" ? result.message : "We could not sign you out. Please try again.",
+    );
+  }
+}
+
 export async function getCurrentUser(): Promise<AuthUser> {
   let response: Response;
 

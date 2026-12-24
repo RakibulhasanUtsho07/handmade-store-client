@@ -6,6 +6,15 @@ export const metadata: Metadata = {
   description: "Join Kaaru, a marketplace for thoughtful handmade pieces and independent makers.",
 };
 
-export default function RegisterPage() {
-  return <AuthScreen mode="register" />;
+function safeReturnPath(value?: string): string {
+  return value === "/cart" || value === "/checkout" ? value : "/";
+}
+
+export default async function RegisterPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>;
+}) {
+  const params = await searchParams;
+  return <AuthScreen mode="register" redirectTo={safeReturnPath(params.next)} />;
 }

@@ -350,6 +350,7 @@ function ProductDetailContent({ productId }: { productId: string }) {
             <Link href="/">Our home</Link>
           </nav>
           <div className="header-account-links">
+            <Link className="header-signin" href="/cart">Your bag</Link>
             <Link className="header-signin" href="/orders">My orders</Link>
             <Link className="header-signin" href="/login">Sign in</Link>
             <Link className="header-join" href="/register">
@@ -400,6 +401,7 @@ function ProductDetailContent({ productId }: { productId: string }) {
           <Link href="/#our-note">Our note</Link>
         </nav>
         <div className="header-account-links">
+          <Link className="header-signin" href="/cart">Your bag</Link>
           <Link className="header-signin" href="/login">Sign in</Link>
           <Link className="header-join" href="/register">
             Create an account <span aria-hidden="true">↗</span>
@@ -508,6 +510,7 @@ function ProductDetailContent({ productId }: { productId: string }) {
             <div className="product-bag-feedback is-success" role="status">
               <span aria-hidden="true">✓</span>
               <p>{bagMessage}</p>
+              <Link href="/cart">View your bag <span aria-hidden="true">↗</span></Link>
             </div>
           )}
 

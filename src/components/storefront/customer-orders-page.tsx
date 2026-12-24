@@ -704,7 +704,7 @@ export default function CustomerOrdersPage() {
       <section className="orders-bottom-note">
         <span aria-hidden="true">✳</span>
         <p>Need a hand with an order?</p>
-        <a href="mailto:support@kaaru.example">Get in touch <span aria-hidden="true">↗</span></a>
+        <small>Keep your order reference ready when contacting the store team.</small>
         <small>KAARU / GOOD THINGS, MADE BY HAND</small>
       </section>
 

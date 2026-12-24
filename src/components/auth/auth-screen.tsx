@@ -210,9 +210,9 @@ export default function AuthScreen({ mode }: AuthScreenProps) {
                 </p>
                 <Link
                   className="primary-button"
-                  href={activeUser.role === "seller" ? "/seller" : "/"}
+                  href={activeUser.role === "admin" ? "/admin" : activeUser.role === "seller" ? "/seller" : "/"}
                 >
-                  {activeUser.role === "seller" ? "Open your seller studio" : "Return to kaaru"} <span aria-hidden="true">↗</span>
+                  {activeUser.role === "admin" ? "Open marketplace office" : activeUser.role === "seller" ? "Open your seller studio" : "Return to kaaru"} <span aria-hidden="true">↗</span>
                 </Link>
               </div>
             ) : (

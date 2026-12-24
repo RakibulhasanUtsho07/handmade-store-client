@@ -273,6 +273,21 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
   const [form, setForm] = useState<Record<string, string | boolean>>({});
   const [search, setSearch] = useState("");
   const [payoutRequestKey, setPayoutRequestKey] = useState("");
+  const [minimumDeliveryDate, setMinimumDeliveryDate] = useState("");
+
+  useEffect(() => {
+    const task = window.setTimeout(() => {
+      const today = new Date();
+      const localDate = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0"),
+      ].join("-");
+      setMinimumDeliveryDate(localDate);
+    }, 0);
+
+    return () => window.clearTimeout(task);
+  }, []);
 
   const changeField = (name: string, value: string) => {
     setForm((current) => ({ ...current, [name]: value }));
@@ -766,7 +781,7 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
             <label className="seller-field"><span>APPROVED ORDER</span><select name="orderId" value={fieldValue("orderId")} onChange={(event) => changeField("orderId", event.target.value)} required><option value="">Choose an order</option>{readyOrders.map((order) => <option key={order.id} value={order.id}>#{order.id.slice(-8).toUpperCase()} · {formatMoney(order.total)}</option>)}</select></label>
             <div className="seller-form-grid"><Field label="CARRIER" name="carrier" value={fieldValue("carrier")} onChange={changeField} required placeholder="e.g. Sundarban Courier" /><Field label="TRACKING NUMBER" name="trackingNumber" value={fieldValue("trackingNumber")} onChange={changeField} required /></div>
             <Field label="TRACKING URL (OPTIONAL)" name="trackingUrl" value={fieldValue("trackingUrl")} onChange={changeField} type="url" placeholder="https://carrier.example/track/…" />
-            <Field label="ESTIMATED DELIVERY (OPTIONAL)" name="estimatedDeliveryAt" value={fieldValue("estimatedDeliveryAt")} onChange={changeField} type="date" min={new Date().toISOString().slice(0, 10)} />
+            <Field label="ESTIMATED DELIVERY (OPTIONAL)" name="estimatedDeliveryAt" value={fieldValue("estimatedDeliveryAt")} onChange={changeField} type="date" min={minimumDeliveryDate || undefined} />
             <div className="seller-form-footer"><span className="seller-muted">{readyOrders.length} eligible orders</span><ActionButton type="submit" disabled={busy || readyOrders.length === 0}>{busy ? "Creating…" : "Create shipment"} <span>↗</span></ActionButton></div>
           </form>
           <aside className="seller-form-aside"><span className="seller-kicker">A SMALL REMINDER</span><h3>Good service<br /><em>travels with it.</em></h3><p>Use the carrier’s real tracking number. Each milestone is recorded in the delivery history and visible to the customer.</p><div className="seller-aside-rule" /><span className="seller-aside-caption">FROM YOUR HANDS TO THEIRS</span></aside>

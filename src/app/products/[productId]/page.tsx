@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import ProductDetail from "../../../components/storefront/product-detail";
+import { ShoppingPageFallback } from "@/components/storefront/customer-shopping-chrome";
 
 export const metadata: Metadata = {
   title: "Product details",
@@ -14,10 +16,22 @@ interface ProductPageProps {
   }>;
 }
 
-export default async function ProductPage({
-  params,
-}: ProductPageProps) {
+async function ProductPageContent({ params }: ProductPageProps) {
   const { productId } = await params;
-
   return <ProductDetail productId={productId} />;
+}
+
+export default function ProductPage({ params }: ProductPageProps) {
+  return (
+    <Suspense
+      fallback={
+        <ShoppingPageFallback
+          note="A CLOSER LOOK AT THE MAKER’S WORK."
+          message="Opening this piece…"
+        />
+      }
+    >
+      <ProductPageContent params={params} />
+    </Suspense>
+  );
 }

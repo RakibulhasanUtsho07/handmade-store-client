@@ -231,7 +231,7 @@ export default function CustomerCheckoutPage({
             order={createdOrder}
             paymentError={paymentError}
             isStartingPayment={isStartingPayment}
-            onPay={() => void beginPayment(createdOrder.id)}
+            onPay={() => { if (createdOrder) void beginPayment(createdOrder.id); }}
           />
         ) : !cart || cart.items.length === 0 ? (
           <div className={styles.emptyState}>

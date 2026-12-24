@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 
-import { getCurrentUser } from "@/lib/auth-api";
+import { AuthApiError, getCurrentUser } from "@/lib/auth-api";
 import {
   getCustomerCart,
   checkoutCustomerCart,
@@ -162,8 +162,8 @@ export default function CustomerCheckoutPage({
       .catch((error: unknown) => {
         if (controller.signal.aborted || (error instanceof Error && error.name === "AbortError")) return;
         if (
-          (!(error instanceof ShoppingApiError) && !(error instanceof OrdersApiError)) ||
-          ((error instanceof ShoppingApiError || error instanceof OrdersApiError) && (error.status === 401 || error.status === 403))
+          (error instanceof AuthApiError || error instanceof ShoppingApiError || error instanceof OrdersApiError) &&
+          (error.status === 401 || error.status === 403)
         ) {
           setRequiresSignIn(true);
         }

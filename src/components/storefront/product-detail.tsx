@@ -176,7 +176,11 @@ export default function ProductDetail({ productId }: { productId: string }) {
     setProduct(null);
     setRelatedProducts([]);
     setReviews([]);
+    setReviewTotal(0);
     setReviewPage(1);
+    setHasMoreReviews(false);
+    setReviewError("");
+    setIsLoadingReviews(false);
     setBagMessage("");
     setBagError("");
 
@@ -373,6 +377,10 @@ export default function ProductDetail({ productId }: { productId: string }) {
 
   const isAvailable = product.stock > 0;
   const quantityLimit = Math.min(product.stock, 1000);
+  const hasExpandedDescription = product.description.length > 220;
+  const descriptionPreview = hasExpandedDescription
+    ? `${product.description.slice(0, 205).trimEnd()}…`
+    : product.description;
 
   return (
     <main className="storefront product-detail-page" id="top">
@@ -450,7 +458,7 @@ export default function ProductDetail({ productId }: { productId: string }) {
           <p className="product-detail-price">{formatPrice(product.price)}</p>
 
           <p className="product-detail-description">
-            {product.description}
+            {descriptionPreview}
           </p>
 
           <div className={isAvailable ? "product-availability is-available" : "product-availability is-unavailable"}>
@@ -535,6 +543,7 @@ export default function ProductDetail({ productId }: { productId: string }) {
         </div>
       </section>
 
+      {hasExpandedDescription && (
       <section className="product-story-section" aria-labelledby="product-story-title">
         <div className="product-story-heading">
           <p className="eyebrow">
@@ -551,6 +560,7 @@ export default function ProductDetail({ productId }: { productId: string }) {
           <p>{product.description}</p>
         </div>
       </section>
+      )}
 
       <section
         className="product-reviews-section"

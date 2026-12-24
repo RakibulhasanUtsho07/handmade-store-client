@@ -192,7 +192,8 @@ export default function CustomerCartPage() {
                     const product = item.product;
                     const unavailable = !product || item.availability === "unavailable";
                     const insufficient = item.availability === "insufficient_stock";
-                    const isBusy = busyProductId === item.productId;
+                    const hasBusyAction = busyProductId !== null;
+                    const isActiveItem = busyProductId === item.productId;
                     const lineTotal = product ? product.price * item.quantity : 0;
                     const safeImage = product?.imageUrl || "";
                     const itemDescription = !product || item.availability === "unavailable"
@@ -226,7 +227,7 @@ export default function CustomerCartPage() {
                                   className={styles.quantityButton}
                                   type="button"
                                   aria-label="Decrease quantity"
-                                  disabled={isBusy || item.quantity <= 1}
+                                  disabled={hasBusyAction || item.quantity <= 1}
                                   onClick={() => void changeQuantity(item, item.quantity - 1)}
                                 >−</button>
                                 <span className={styles.quantityValue} aria-live="polite">{item.quantity}</span>
@@ -234,18 +235,18 @@ export default function CustomerCartPage() {
                                   className={styles.quantityButton}
                                   type="button"
                                   aria-label="Increase quantity"
-                                  disabled={isBusy || item.quantity >= Math.min(product.stock, 1000)}
+                                  disabled={hasBusyAction || item.quantity >= Math.min(product.stock, 1000)}
                                   onClick={() => void changeQuantity(item, item.quantity + 1)}
                                 >+</button>
                               </div>
                             )}
                             {insufficient && product && product.stock > 0 && (
-                              <button className={styles.removeButton} type="button" disabled={isBusy} onClick={() => void changeQuantity(item, product.stock)}>
+                              <button className={styles.removeButton} type="button" disabled={hasBusyAction} onClick={() => void changeQuantity(item, product.stock)}>
                                 Use available quantity
                               </button>
                             )}
-                            <button className={styles.removeButton} type="button" disabled={isBusy} onClick={() => void removeItem(item)}>
-                              {isBusy ? "Updating…" : "Remove"}
+                            <button className={styles.removeButton} type="button" disabled={hasBusyAction} onClick={() => void removeItem(item)}>
+                              {isActiveItem ? "Updating…" : "Remove"}
                             </button>
                           </div>
                         </div>

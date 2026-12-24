@@ -14,6 +14,12 @@ import {
 } from "../../lib/products-api";
 import ProductCard from "./product-card";
 
+function formatCategory(category: string): string {
+  return category
+    .replace(/[-_]+/g, " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
 function CollectionError({
   message,
   onRetry,

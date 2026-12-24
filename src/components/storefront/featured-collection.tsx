@@ -105,15 +105,6 @@ export default function FeaturedCollection() {
   useEffect(() => {
     const controller = new AbortController();
 
-    setError("");
-
-    if (page === 1) {
-      setIsLoading(true);
-      setIsLoadingMore(false);
-    } else {
-      setIsLoadingMore(true);
-    }
-
     listPublicProducts(
       {
         page,
@@ -170,22 +161,45 @@ export default function FeaturedCollection() {
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    const nextSearch = searchInput.trim();
+    if (nextSearch === activeSearch && activeCategory === "") {
+      setRetryCount((count) => count + 1);
+      return;
+    }
+
+    setError("");
+    setIsLoading(true);
+    setIsLoadingMore(false);
     setPage(1);
-    setActiveSearch(searchInput.trim());
+    setActiveSearch(nextSearch);
     setActiveCategory("");
   }
 
   function selectCategory(category: string) {
+    if (category === activeCategory) return;
+
+    setError("");
+    setIsLoading(true);
+    setIsLoadingMore(false);
     setPage(1);
     setActiveCategory(category);
   }
 
   function changeSort(value: ProductSort) {
+    if (value === sort) return;
+
+    setError("");
+    setIsLoading(true);
+    setIsLoadingMore(false);
     setPage(1);
     setSort(value);
   }
 
   function resetFilters() {
+    setError("");
+    setIsLoading(true);
+    setIsLoadingMore(false);
     setPage(1);
     setSearchInput("");
     setActiveSearch("");
@@ -194,7 +208,24 @@ export default function FeaturedCollection() {
   }
 
   function retry() {
+    setError("");
+
+    if (page === 1) {
+      setIsLoading(true);
+      setIsLoadingMore(false);
+    } else {
+      setIsLoadingMore(true);
+    }
+
     setRetryCount((count) => count + 1);
+  }
+
+  function loadMore() {
+    if (!hasMore || isLoadingMore) return;
+
+    setError("");
+    setIsLoadingMore(true);
+    setPage((current) => current + 1);
   }
 
   return (
@@ -299,7 +330,7 @@ export default function FeaturedCollection() {
               <button
                 className="button-outline"
                 type="button"
-                onClick={() => setPage((current) => current + 1)}
+                onClick={loadMore}
                 disabled={isLoadingMore}
               >
                 {isLoadingMore ? "Loading pieces…" : "Load more pieces"}

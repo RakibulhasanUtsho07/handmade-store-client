@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   useEffect,
   useState,
@@ -31,13 +32,19 @@ function ProductCard({ product, index }: { product: StoreProduct; index: number 
   return (
     <article className="collection-card">
       <div className="collection-card-image">
-        <Image
-          src={product.imageUrl}
-          alt={product.name}
-          fill
-          unoptimized
-          sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 25vw"
-        />
+        <Link
+          className="collection-card-image-link"
+          href={`/products/${product.id}`}
+          aria-label={`View ${product.name}`}
+        >
+          <Image
+            src={product.imageUrl}
+            alt={product.name}
+            fill
+            unoptimized
+            sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 25vw"
+          />
+        </Link>
         {product.stock === 0 && (
           <span className="product-stock-label">Currently unavailable</span>
         )}
@@ -61,7 +68,9 @@ function ProductCard({ product, index }: { product: StoreProduct; index: number 
           )}
         </div>
 
-        <h3>{product.name}</h3>
+        <h3>
+          <Link href={`/products/${product.id}`}>{product.name}</Link>
+        </h3>
         <p className="product-price">{priceFormatter.format(product.price)}</p>
       </div>
     </article>

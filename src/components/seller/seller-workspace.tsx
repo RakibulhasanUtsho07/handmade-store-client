@@ -270,6 +270,7 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState<Record<string, string | boolean>>({});
   const [search, setSearch] = useState("");
+  const [payoutRequestKey, setPayoutRequestKey] = useState("");
 
   const changeField = (name: string, value: string) => {
     setForm((current) => ({ ...current, [name]: value }));
@@ -482,10 +483,11 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
       }
 
       if (section === "store") {
-        const links: Record<string, string> = {};
-        ["website", "facebook", "instagram"].forEach((key) => {
-          if (fieldValue(key).trim()) links[key] = fieldValue(key).trim();
-        });
+        const links: Record<string, string | null> = {
+          website: fieldValue("website").trim() || null,
+          facebook: fieldValue("facebook").trim() || null,
+          instagram: fieldValue("instagram").trim() || null,
+        };
         const payload: Record<string, unknown> = {
           storeName: fieldValue("storeName").trim(),
           slug: fieldValue("slug").trim().toLowerCase(),
@@ -494,7 +496,7 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
           links,
         };
         ["logoUrl", "bannerUrl", "location", "contactPhone", "shippingPolicy", "returnPolicy"].forEach((key) => {
-          if (fieldValue(key).trim()) payload[key] = fieldValue(key).trim();
+          payload[key] = fieldValue(key).trim() || null;
         });
         const result = await sellerRequest<{ storefront: any }>("/api/sellers/me/storefront", {
           method: "PATCH",
@@ -529,10 +531,12 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
       }
 
       if (section === "payouts") {
-        const method = fieldValue("method");
+        const method = fieldValue("method") || "bkash";
+        const requestKey = payoutRequestKey || window.crypto.randomUUID();
+        setPayoutRequestKey(requestKey);
         const payload: Record<string, unknown> = {
           amount: Number(fieldValue("amount")),
-          requestKey: window.crypto.randomUUID(),
+          requestKey,
           method,
           accountName: fieldValue("accountName").trim(),
           accountNumber: fieldValue("accountNumber").trim(),
@@ -544,6 +548,7 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
           body: JSON.stringify(payload),
         });
         setNotice("Payout request submitted. The amount is now reserved while it is reviewed.");
+        setPayoutRequestKey("");
         setForm((current) => ({ ...current, amount: "", accountName: "", accountNumber: "", bankName: "", note: "" }));
         setData((current) => ({ ...current, payouts: [result.payout, ...(current.payouts || [])] }));
         await refresh();

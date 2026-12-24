@@ -45,7 +45,7 @@ export async function sellerRequest<T>(
     throw new SellerApiError(response.status, "The server returned an unreadable response.");
   }
 
-  if (!response.ok || envelope.success !== true || envelope.data === undefined) {
+  if (!response.ok || envelope.success !== true) {
     throw new SellerApiError(
       response.status,
       typeof envelope.message === "string" ? envelope.message : "The request could not be completed."

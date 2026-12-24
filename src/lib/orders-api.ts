@@ -33,6 +33,14 @@ export interface CustomerOrder {
   };
 }
 
+export type CustomerShipmentStatus =
+  | "processing"
+  | "shipped"
+  | "in_transit"
+  | "out_for_delivery"
+  | "delivered"
+  | "delivery_failed";
+
 export interface CustomerShipment {
   id: string;
   orderId: string;
@@ -42,15 +50,9 @@ export interface CustomerShipment {
   trackingNumber: string;
   trackingUrl?: string;
   estimatedDeliveryAt?: string;
-  status:
-    | "processing"
-    | "shipped"
-    | "in_transit"
-    | "out_for_delivery"
-    | "delivered"
-    | "delivery_failed";
+  status: CustomerShipmentStatus;
   history: Array<{
-    status: CustomerShipment["status"];
+    status: CustomerShipmentStatus;
     note: string;
     location?: string;
     actorId: string;
@@ -159,6 +161,17 @@ export async function listCustomerOrders(
     "/api/orders?" + params.toString(),
     { method: "GET", signal },
   );
+}
+
+export async function getCustomerOrder(
+  orderId: string,
+  signal?: AbortSignal,
+): Promise<CustomerOrder> {
+  const data = await request<{ order: CustomerOrder }>(
+    "/api/orders/" + encodeURIComponent(orderId),
+    { method: "GET", signal },
+  );
+  return data.order;
 }
 
 export async function getCustomerShipment(

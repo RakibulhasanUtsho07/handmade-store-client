@@ -217,17 +217,14 @@ export default function CustomerOrderDetailPage({ orderId }: { orderId: string }
     if (!user) return;
 
     const controller = new AbortController();
-    setOrderLoading(true);
-    setOrderError("");
-    setOrder(null);
-    setShipment(null);
-    setShipmentError("");
-    setActionError("");
 
     getCustomerOrder(orderId, controller.signal)
       .then((result) => {
         if (controller.signal.aborted) return;
         setOrder(result);
+        setShipment(null);
+        setShipmentError("");
+        setShipmentLoading(result.payment.status === "paid");
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted || (error instanceof Error && error.name === "AbortError")) return;
@@ -249,17 +246,9 @@ export default function CustomerOrderDetailPage({ orderId }: { orderId: string }
   }, [user, orderId, retryCount]);
 
   useEffect(() => {
-    if (!order || order.payment.status !== "paid") {
-      setShipment(null);
-      setShipmentError("");
-      setShipmentLoading(false);
-      return;
-    }
+    if (!order || order.payment.status !== "paid") return;
 
     const controller = new AbortController();
-    setShipment(null);
-    setShipmentError("");
-    setShipmentLoading(true);
 
     getCustomerShipment(order.id, controller.signal)
       .then((result) => {
@@ -296,6 +285,17 @@ export default function CustomerOrderDetailPage({ orderId }: { orderId: string }
     Number.isFinite(paymentExpiry) &&
     paymentExpiry <= currentTime,
   );
+
+  function retryOrder() {
+    setOrderLoading(true);
+    setOrderError("");
+    setOrder(null);
+    setShipment(null);
+    setShipmentError("");
+    setShipmentLoading(false);
+    setActionError("");
+    setRetryCount((value) => value + 1);
+  }
 
   async function handlePayment() {
     if (!order || isPaying || !canPay) return;
@@ -390,7 +390,7 @@ export default function CustomerOrderDetailPage({ orderId }: { orderId: string }
             <h2>We couldn’t open this order.</h2>
             <p>{orderError || "The requested order is not available in your account."}</p>
             <div className={styles.stateActions}>
-              <button type="button" onClick={() => setRetryCount((value) => value + 1)}>Try again <span>↻</span></button>
+              <button type="button" onClick={retryOrder}>Try again <span>↻</span></button>
               <Link className={styles.secondaryLink} href="/orders">Return to my orders</Link>
             </div>
           </div>

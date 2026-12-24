@@ -305,6 +305,8 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
   }, []);
 
   const loadPage = useCallback(async (sellerId: string) => {
+    if (section === "product-new") return;
+
     try {
       const productQuery = "?page=1&limit=100";
       if (section === "overview") {

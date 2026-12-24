@@ -261,6 +261,9 @@ function OrderCard({
         <div>
           <span className="orders-card-index">ORDER {String(index + 1).padStart(2, "0")}</span>
           <p className="orders-card-date">Placed {formatDate(placedAt)}</p>
+          <Link className="orders-order-link" href={"/orders/" + order.id}>
+            Order #{order.id.slice(-8).toUpperCase()} <span aria-hidden="true">↗</span>
+          </Link>
         </div>
         <OrderStatus status={order.status} />
       </div>
@@ -325,7 +328,9 @@ function OrderCard({
               <span className="orders-kicker">THE DETAILS</span>
               <h3>A closer look at this order.</h3>
             </div>
-            <span className="orders-order-reference">#{order.id.toUpperCase()}</span>
+            <Link className="orders-order-reference orders-order-reference-link" href={"/orders/" + order.id}>
+              Open full order <span aria-hidden="true">↗</span>
+            </Link>
           </div>
 
           <div className="orders-detail-grid">

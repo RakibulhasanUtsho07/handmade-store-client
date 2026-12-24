@@ -165,7 +165,6 @@ function ProductDetailContent({ productId }: { productId: string }) {
   const [isLoadingReviews, setIsLoadingReviews] = useState(false);
   const [isLoadingInitialReviews, setIsLoadingInitialReviews] = useState(true);
   const currentProductIdRef = useRef(productId);
-  currentProductIdRef.current = productId;
   const [quantity, setQuantity] = useState(1);
   const [isAddingToBag, setIsAddingToBag] = useState(false);
   const [bagMessage, setBagMessage] = useState("");

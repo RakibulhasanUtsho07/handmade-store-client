@@ -7749,3 +7749,38 @@ html {
   cursor: wait;
   opacity: 0.58;
 }
+
+
+/* Customer order references open the dedicated order details page. */
+.orders-order-link {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 7px;
+  margin-top: 9px;
+  color: #9b6048;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.055em;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.orders-order-link:hover,
+.orders-order-reference-link:hover {
+  color: #70412f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.orders-order-reference-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #9b6048;
+  font-family: var(--sans);
+  font-size: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}

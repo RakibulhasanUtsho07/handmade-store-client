@@ -96,15 +96,15 @@ async function request<T>(
   let response: Response;
 
   try {
+    const headers = new Headers(init.headers);
+    headers.set("Accept", "application/json");
+    if (init.body) headers.set("Content-Type", "application/json");
+
     response = await fetch(API_ROOT + path, {
       ...init,
       credentials: "include",
       cache: "no-store",
-      headers: {
-        Accept: "application/json",
-        ...(init.body ? { "Content-Type": "application/json" } : {}),
-        ...init.headers,
-      },
+      headers,
     });
   } catch (error) {
     if (error instanceof Error && error.name === "AbortError") {

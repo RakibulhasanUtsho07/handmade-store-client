@@ -1,8 +1,14 @@
 import type { OrderStatus } from "@/lib/orders-types";
 
-const API_ROOT = (
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000"
-).replace(/\\/+$/, "");
+function normalizeApiRoot(value: string): string {
+  let root = value;
+  while (root.endsWith("/")) root = root.slice(0, -1);
+  return root;
+}
+
+const API_ROOT = normalizeApiRoot(
+  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000",
+);
 
 export interface CustomerOrder {
   id: string;

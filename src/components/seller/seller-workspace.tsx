@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -263,7 +264,8 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
   const [user, setUser] = useState<AuthUser | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [authError, setAuthError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [loadedPageKey, setLoadedPageKey] = useState("");
   const [data, setData] = useState<Record<string, any>>({});
   const [pageError, setPageError] = useState("");
   const [notice, setNotice] = useState("");
@@ -277,6 +279,8 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
   };
 
   const fieldValue = (name: string): string => String(form[name] ?? "");
+  const pageKey = user ? [user.id, section, productId ?? ""].join(":") : "";
+  const isPageLoading = loading || (user !== null && loadedPageKey !== pageKey);
 
   useEffect(() => {
     let active = true;
@@ -299,9 +303,6 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
   }, []);
 
   const loadPage = useCallback(async (sellerId: string) => {
-    setLoading(true);
-    setPageError("");
-    setNotice("");
     try {
       const productQuery = "?page=1&limit=100";
       if (section === "overview") {
@@ -379,6 +380,7 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
     } catch (error) {
       setPageError(error instanceof Error ? error.message : "We could not load this part of your studio.");
     } finally {
+      setLoadedPageKey([sellerId, section, productId ?? ""].join(":"));
       setLoading(false);
     }
   }, [section, productId]);
@@ -389,7 +391,11 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
   }, [user, loadPage]);
 
   const refresh = async () => {
-    if (user) await loadPage(user.id);
+    if (!user) return;
+    setLoading(true);
+    setPageError("");
+    setNotice("");
+    await loadPage(user.id);
   };
 
   async function runOrderAction(orderId: string, status: "approved" | "cancelled" | "completed") {
@@ -685,7 +691,7 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
           <div className="seller-table-scroll"><table className="seller-table"><thead><tr><th>PIECE</th><th>CATEGORY</th><th>PRICE</th><th>AVAILABLE</th><th>RATING</th><th /></tr></thead><tbody>
             {visibleProducts.map((product) => (
               <tr key={product.id}>
-                <td><div className="seller-product-cell"><img src={product.imageUrl} alt="" /><div><strong>{product.name}</strong><small>{product.id.slice(-7).toUpperCase()}</small></div></div></td>
+                <td><div className="seller-product-cell"><Image src={product.imageUrl} alt="" width={42} height={42} unoptimized /><div><strong>{product.name}</strong><small>{product.id.slice(-7).toUpperCase()}</small></div></div></td>
                 <td>{readable(product.category)}</td><td>{formatMoney(product.price)}</td>
                 <td><span className={product.stock > 0 ? "seller-stock" : "seller-stock seller-stock--empty"}>{product.stock} units</span></td>
                 <td>{product.ratingCount ? product.ratingAverage?.toFixed(1) + " · " + product.ratingCount : "—"}</td>
@@ -885,7 +891,7 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
           <div className="seller-page-heading"><div><span className="seller-kicker">{meta.eyebrow}</span><h1>{meta.title}</h1><p>{meta.description}</p></div>{headerAction}</div>
           {pageError ? <div className="seller-alert seller-alert--error" role="alert"><span>!</span>{pageError}<button type="button" onClick={() => void refresh()}>Try again</button></div> : null}
           {notice ? <div className="seller-alert seller-alert--success" role="status"><span>✓</span>{notice}<button type="button" onClick={() => setNotice("")} aria-label="Dismiss message">×</button></div> : null}
-          {loading ? <div className="seller-loading"><span className="seller-spinner" /><p>Gathering the latest from your studio…</p></div> : pageContent}
+          {isPageLoading ? <div className="seller-loading"><span className="seller-spinner" /><p>Gathering the latest from your studio…</p></div> : pageContent}
           <footer className="seller-footer"><span>KAARU · OBJECTS WITH ORIGIN</span><span>Made slowly. Managed thoughtfully.</span></footer>
         </main>
       </div>

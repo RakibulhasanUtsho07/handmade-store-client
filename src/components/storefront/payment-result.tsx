@@ -29,49 +29,63 @@ export default function PaymentResult({
 }: {
   orderId: string;
 }) {
-  const [order, setOrder] = useState<CustomerOrder | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [requiresSignIn, setRequiresSignIn] = useState(false);
+  const [requestResult, setRequestResult] = useState<{
+    key: string;
+    order: CustomerOrder | null;
+    error: string;
+    requiresSignIn: boolean;
+  } | null>(null);
   const [retryCount, setRetryCount] = useState(0);
 
+  const isValidOrderId = /^[0-9a-fA-F]{24}$/.test(orderId);
+  const requestKey = orderId + ":" + retryCount;
+  const currentResult = requestResult?.key === requestKey ? requestResult : null;
+  const isLoading = isValidOrderId && currentResult === null;
+  const order = currentResult?.order ?? null;
+  const error = isValidOrderId
+    ? currentResult?.error ?? ""
+    : "The order reference is missing or invalid.";
+  const requiresSignIn = currentResult?.requiresSignIn ?? false;
+
   useEffect(() => {
-    if (!/^[0-9a-fA-F]{24}$/.test(orderId)) {
-      setError("The order reference is missing or invalid.");
-      setIsLoading(false);
-      return;
-    }
+    if (!isValidOrderId) return;
 
     const controller = new AbortController();
-    setIsLoading(true);
-    setError("");
-    setRequiresSignIn(false);
 
     getCustomerOrder(orderId, controller.signal)
       .then((result) => {
-        if (!controller.signal.aborted) setOrder(result);
+        if (!controller.signal.aborted) {
+          setRequestResult({
+            key: requestKey,
+            order: result,
+            error: "",
+            requiresSignIn: false,
+          });
+        }
       })
       .catch((loadError: unknown) => {
-        if (controller.signal.aborted || (loadError instanceof Error && loadError.name === "AbortError")) {
+        if (
+          controller.signal.aborted ||
+          (loadError instanceof Error && loadError.name === "AbortError")
+        ) {
           return;
         }
 
-        if (loadError instanceof OrdersApiError && (loadError.status === 401 || loadError.status === 403)) {
-          setRequiresSignIn(true);
-        }
-
-        setError(
-          loadError instanceof Error
-            ? loadError.message
-            : "We couldn't verify this payment yet.",
-        );
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setIsLoading(false);
+        setRequestResult({
+          key: requestKey,
+          order: null,
+          error:
+            loadError instanceof Error
+              ? loadError.message
+              : "We couldn't verify this payment yet.",
+          requiresSignIn:
+            loadError instanceof OrdersApiError &&
+            (loadError.status === 401 || loadError.status === 403),
+        });
       });
 
     return () => controller.abort();
-  }, [orderId, retryCount]);
+  }, [isValidOrderId, orderId, requestKey]);
 
   const paymentStatus = order?.payment.status;
   const isPaid = paymentStatus === "paid";
@@ -171,7 +185,10 @@ export default function PaymentResult({
                 Please don’t pay again until you have checked the order status.
               </p>
               <div className="payment-result-actions">
-                <button type="button" className="payment-result-retry" onClick={() => setRetryCount((value) => value + 1)}>
+                <button type="button" className="payment-result-retry" onClick={() => {
+                    setRequestResult(null);
+                    setRetryCount((value) => value + 1);
+                  }}>
                   Check again <span aria-hidden="true">↻</span>
                 </button>
                 <Link className="orders-secondary-link" href="/orders">Open My Orders</Link>

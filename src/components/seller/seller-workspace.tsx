@@ -389,7 +389,14 @@ export default function SellerWorkspace({ section, productId }: SellerWorkspaceP
 
   useEffect(() => {
     if (!user || section === "product-new") return;
-    void loadPage(user.id);
+
+    // Start data loading after the effect has completed. This keeps
+    // synchronous state updates out of the effect phase.
+    const task = window.setTimeout(() => {
+      void loadPage(user.id);
+    }, 0);
+
+    return () => window.clearTimeout(task);
   }, [user, section, loadPage]);
 
   const refresh = async () => {

@@ -1074,3 +1074,18 @@ button:disabled {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Signed-in header actions remain secondary to marketplace navigation. */
+.kaaru-header-actions .kaaru-header-signout {
+  border-color: #c9cfc3;
+  background: transparent;
+  color: var(--kaaru-forest);
+  box-shadow: none;
+}
+
+.kaaru-header-actions .kaaru-header-signout:hover:not(:disabled) {
+  border-color: var(--kaaru-forest);
+  background: #edf0e8;
+  color: var(--kaaru-forest-deep);
+}

@@ -882,7 +882,7 @@ button:disabled {
     gap: 10px;
   }
 
-  .kaaru-header-actions .headerActions > *,
+  .kaaru-header-actions .kaaru-desktop-header-actions > *,
   .kaaru-header-actions .header-account-links > * {
     display: none;
   }

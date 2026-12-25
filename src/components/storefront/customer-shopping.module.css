@@ -1285,3 +1285,313 @@
 .centeredKicker {
   justify-content: center;
 }
+
+
+/* Kaaru design system refresh: customer shopping screens. */
+.page {
+  --shop-ink: #26352d;
+  --shop-muted: #687067;
+  --shop-olive: #30483a;
+  --shop-olive-dark: #24372d;
+  --shop-rust: #ad684c;
+  --shop-line: #ded9ce;
+  --shop-paper: #f5f2e9;
+  --shop-paper-light: #fcfbf7;
+  background: var(--shop-paper);
+  color: var(--shop-ink);
+}
+
+.announcement {
+  min-height: 38px;
+  font-size: 10px;
+}
+
+.announcement p {
+  font-size: 13px;
+}
+
+.header {
+  min-height: 82px;
+  background: rgba(252, 251, 247, 0.94);
+  box-shadow: 0 5px 18px rgba(38, 53, 45, 0.035);
+}
+
+.brand {
+  color: var(--shop-olive-dark);
+  font-size: 36px;
+}
+
+.nav {
+  gap: clamp(18px, 2.5vw, 36px);
+}
+
+.nav a,
+.headerAccount,
+.headerCart {
+  color: #5e695f;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.headerCart {
+  min-height: 42px;
+  border-radius: 999px;
+  border-color: #aab4a6;
+  padding-inline: 17px;
+}
+
+.content {
+  padding-top: clamp(45px, 5vw, 68px);
+}
+
+.kicker {
+  font-size: 10px;
+}
+
+.title {
+  color: var(--shop-ink);
+  font-size: clamp(46px, 5.2vw, 66px);
+  line-height: 1.02;
+}
+
+.subtitle,
+.formIntro,
+.itemDescription,
+.fieldHint,
+.summaryFootnote,
+.makerNote {
+  color: #667167;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.cartItem {
+  border-radius: 14px;
+  background: rgba(252, 251, 247, 0.72);
+  padding: 20px;
+}
+
+.itemMedia {
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.itemMeta {
+  font-size: 10px;
+}
+
+.itemTitle {
+  color: var(--shop-ink);
+  font-size: 21px;
+}
+
+.itemDescription {
+  font-size: 12px;
+}
+
+.availability {
+  font-size: 11px;
+}
+
+.quantityButton {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.quantityValue {
+  min-width: 34px;
+  font-size: 13px;
+}
+
+.removeButton {
+  font-size: 11px;
+}
+
+.linePrice {
+  font-size: 18px;
+}
+
+.summary,
+.formPanel,
+.checkoutAside {
+  border-radius: 16px;
+  background: var(--shop-paper-light);
+  box-shadow: 0 8px 28px rgba(40, 47, 38, 0.055);
+}
+
+.summary {
+  padding: 27px;
+}
+
+.summaryEyebrow {
+  font-size: 10px;
+}
+
+.summaryTitle {
+  font-size: 27px;
+}
+
+.summaryRow {
+  font-size: 13px;
+}
+
+.summaryTotal {
+  font-size: 15px;
+}
+
+.primaryButton,
+.secondaryButton {
+  min-height: 48px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.primaryButton {
+  background: var(--shop-olive);
+  border-color: var(--shop-olive);
+  box-shadow: 0 6px 16px rgba(36, 55, 45, 0.12);
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: var(--shop-olive-dark);
+}
+
+.secondaryButton {
+  border-radius: 999px;
+}
+
+.field {
+  gap: 9px;
+}
+
+.field > span {
+  color: #59675d;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.input,
+.textarea,
+.sortSelect {
+  border-radius: 9px;
+  border-color: #d7d2c7;
+  background: #fffefa;
+  color: var(--shop-ink);
+  font-size: 14px;
+}
+
+.input {
+  min-height: 48px;
+}
+
+.textarea {
+  min-height: 120px;
+}
+
+.fieldHint,
+.secureNote {
+  font-size: 11px;
+}
+
+.fieldError {
+  font-size: 11px;
+}
+
+.emptyState,
+.accessState,
+.orderComplete {
+  border-radius: 18px;
+  background: rgba(252, 251, 247, 0.85);
+  box-shadow: 0 8px 28px rgba(40, 47, 38, 0.045);
+}
+
+.emptyState h2,
+.accessState h2,
+.orderComplete h2 {
+  color: var(--shop-ink);
+}
+
+.footer {
+  margin-top: 82px;
+}
+
+.footerLinks a,
+.footerBottom {
+  font-size: 11px;
+}
+
+.footerLinks > span,
+.footerNote > span {
+  font-size: 10px;
+}
+
+@media (max-width: 760px) {
+  .header {
+    min-height: 72px;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .headerActions {
+    gap: 8px;
+  }
+
+  .headerCart {
+    min-height: 38px;
+    padding-inline: 11px;
+    font-size: 11px;
+  }
+
+  .title {
+    font-size: clamp(42px, 9vw, 56px);
+  }
+
+  .cartItem {
+    padding: 16px;
+  }
+
+  .summary {
+    padding: 23px 19px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    min-height: 68px;
+    padding-inline: 14px;
+  }
+
+  .brand {
+    font-size: 31px;
+  }
+
+  .content {
+    width: calc(100% - 34px);
+  }
+
+  .title {
+    font-size: 42px;
+  }
+
+  .itemTitle {
+    font-size: 17px;
+  }
+
+  .itemDescription {
+    font-size: 11px;
+  }
+
+  .linePrice {
+    font-size: 15px;
+  }
+
+  .summary {
+    padding: 20px 16px;
+  }
+}

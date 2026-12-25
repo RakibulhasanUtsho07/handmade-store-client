@@ -828,6 +828,18 @@ button:disabled {
   color: var(--kaaru-clay);
 }
 
+.kaaru-mobile-nav[hidden] {
+  display: none !important;
+}
+
+.kaaru-auth-placeholder {
+  display: inline-block;
+  width: 52px;
+  height: 14px;
+  border-radius: 999px;
+  background: #e8e5dc;
+}
+
 .kaaru-mobile-nav-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -868,6 +880,11 @@ button:disabled {
 
   .header-account-links {
     gap: 10px;
+  }
+
+  .kaaru-header-actions .headerActions > *,
+  .kaaru-header-actions .header-account-links > * {
+    display: none;
   }
 
   .kaaru-menu-toggle {

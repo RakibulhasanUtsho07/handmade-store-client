@@ -1,0 +1,1059 @@
+/* Kaaru design system refresh
+   A warmer, clearer marketplace system built around craft, trust and legibility. */
+
+:root {
+  --kaaru-paper: #f5f2e9;
+  --kaaru-paper-raised: #fcfbf7;
+  --kaaru-ink: #26352d;
+  --kaaru-forest: #30483a;
+  --kaaru-forest-deep: #24372d;
+  --kaaru-olive: #68765e;
+  --kaaru-clay: #ad684c;
+  --kaaru-clay-soft: #f3e9e0;
+  --kaaru-sand: #d9c8b2;
+  --kaaru-muted: #687067;
+  --kaaru-subtle: #85897f;
+  --kaaru-line: #ded9ce;
+  --kaaru-focus: #bb7b59;
+  --kaaru-radius-sm: 8px;
+  --kaaru-radius-md: 14px;
+  --kaaru-radius-lg: 20px;
+  --kaaru-shadow-soft: 0 14px 34px rgba(41, 48, 39, 0.07);
+  --kaaru-shadow-lift: 0 20px 42px rgba(41, 48, 39, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  color: var(--kaaru-ink);
+  background: var(--kaaru-paper);
+  line-height: 1.55;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--kaaru-focus) 72%, white);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: #d9c4aa;
+  color: #24372d;
+}
+
+/* Storefront: considered and editorial, but easier to scan and shop. */
+.storefront {
+  --paper: var(--kaaru-paper);
+  --paper-soft: var(--kaaru-paper-raised);
+  --ink: var(--kaaru-ink);
+  --muted: var(--kaaru-muted);
+  --olive: var(--kaaru-forest);
+  --olive-dark: var(--kaaru-forest-deep);
+  --rust: var(--kaaru-clay);
+  background: var(--kaaru-paper);
+  color: var(--kaaru-ink);
+}
+
+.storefront-announcement {
+  min-height: 38px;
+  background: var(--kaaru-forest-deep);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.storefront-announcement p {
+  font-size: 13px;
+}
+
+.storefront-header {
+  min-height: 82px;
+  border-bottom: 1px solid rgba(38, 53, 45, 0.12);
+  background: rgba(250, 248, 242, 0.94);
+  box-shadow: 0 5px 18px rgba(38, 53, 45, 0.035);
+}
+
+.storefront-header .brand-word {
+  color: var(--kaaru-forest-deep);
+  font-size: 37px;
+}
+
+.storefront-nav {
+  gap: clamp(22px, 3vw, 42px);
+}
+
+.storefront-nav a,
+.header-signin {
+  color: #5e695f;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.header-account-links {
+  gap: 16px;
+}
+
+.header-join {
+  min-height: 44px;
+  border-radius: 999px;
+  border-color: var(--kaaru-forest);
+  background: var(--kaaru-forest);
+  padding-inline: 20px;
+  color: #fffaf1;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.header-join:hover {
+  border-color: var(--kaaru-forest-deep);
+  background: var(--kaaru-forest-deep);
+}
+
+.storefront .eyebrow {
+  color: #8e5941;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.hero-copy h1 {
+  color: var(--kaaru-ink);
+  line-height: 0.98;
+}
+
+.hero-copy h1 em,
+.section-heading-row h2 em,
+.maker-copy h2 em,
+.closing-section h2 em {
+  color: var(--kaaru-clay);
+}
+
+.hero-description,
+.section-intro,
+.maker-description {
+  color: #626d63;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.button-dark,
+.button-light {
+  min-height: 54px;
+  border-radius: 999px;
+  border-color: var(--kaaru-forest);
+  background: var(--kaaru-forest);
+  padding-inline: 22px;
+  font-size: 13px;
+  box-shadow: 0 6px 16px rgba(36, 55, 45, 0.12);
+}
+
+.button-dark:hover {
+  border-color: var(--kaaru-forest-deep);
+  background: var(--kaaru-forest-deep);
+}
+
+.button-underlined {
+  color: #59665c;
+  font-size: 13px;
+}
+
+.hero-image {
+  border-radius: 4px 110px 4px 4px;
+  box-shadow: var(--kaaru-shadow-soft);
+}
+
+.hero-image-topline,
+.hero-image-bottom .hero-image-index {
+  font-size: 10px;
+}
+
+.hero-footnote {
+  color: #737b70;
+}
+
+.storefront-principles {
+  min-height: 76px;
+  background: #30483a;
+  font-size: 10px;
+  letter-spacing: 0.13em;
+}
+
+.collection-section {
+  padding-top: clamp(72px, 8vw, 116px);
+}
+
+.section-heading-row h2,
+.maker-copy h2 {
+  color: var(--kaaru-ink);
+}
+
+.collection-grid,
+.catalog-product-grid {
+  column-gap: clamp(18px, 2vw, 30px);
+  row-gap: 26px;
+}
+
+.collection-card {
+  overflow: hidden;
+  border: 1px solid rgba(75, 81, 67, 0.10);
+  border-radius: var(--kaaru-radius-md);
+  background: var(--kaaru-paper-raised);
+  box-shadow: 0 4px 14px rgba(41, 48, 39, 0.035);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.collection-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(105, 119, 93, 0.38);
+  box-shadow: var(--kaaru-shadow-lift);
+}
+
+.collection-card-image {
+  overflow: hidden;
+  background: #e8e1d5;
+}
+
+.collection-card-image > img,
+.collection-card-image img {
+  transition: transform 600ms cubic-bezier(.2,.7,.2,1);
+}
+
+.collection-card:hover .collection-card-image img {
+  transform: scale(1.045);
+}
+
+.collection-card-copy {
+  padding: 17px 17px 20px;
+}
+
+.product-card-overline {
+  color: #87583f;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.product-rating {
+  color: #626c61;
+  font-size: 11px;
+}
+
+.product-rating > span:first-child {
+  color: #b17b46;
+}
+
+.collection-card h3 {
+  margin-top: 10px;
+  color: var(--kaaru-ink);
+  font-size: clamp(19px, 1.55vw, 23px);
+  line-height: 1.22;
+}
+
+.collection-card h3 a {
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.collection-card h3 a:hover {
+  color: #8e5941;
+  text-decoration: underline;
+}
+
+.product-price {
+  color: #536258;
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.product-image-index,
+.product-stock-label {
+  font-size: 10px;
+}
+
+.collection-toolbar {
+  gap: 18px;
+}
+
+.filter-chip {
+  min-height: 40px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.collection-search input,
+.catalog-search input,
+.catalog-sort,
+.collection-sort {
+  font-size: 13px;
+}
+
+.collection-search,
+.catalog-search {
+  min-height: 44px;
+}
+
+.catalog-product-grid .collection-card {
+  padding-bottom: 0;
+}
+
+.catalog-product-grid .collection-card-copy {
+  padding: 16px 16px 19px;
+}
+
+.catalog-product-grid .product-card-overline {
+  font-size: 10px;
+}
+
+.catalog-product-grid .product-rating {
+  font-size: 10px;
+}
+
+.catalog-product-grid .collection-card h3 {
+  font-size: clamp(18px, 1.4vw, 22px);
+}
+
+.catalog-product-grid .product-price {
+  font-size: 13px;
+}
+
+.maker-section {
+  background: #eee9de;
+}
+
+.maker-image {
+  overflow: hidden;
+}
+
+.maker-image img {
+  transition: transform 750ms ease;
+}
+
+.maker-image:hover img {
+  transform: scale(1.025);
+}
+
+.maker-details > div {
+  border-color: #d5cdbf;
+}
+
+.maker-details > div p {
+  color: #59655b;
+  font-size: 13px;
+}
+
+.closing-section {
+  background: var(--kaaru-forest-deep);
+}
+
+.closing-section > p:not(.eyebrow) {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.button-light {
+  border-color: #f5eadb;
+  background: #f5eadb;
+  color: var(--kaaru-forest-deep);
+  box-shadow: none;
+}
+
+.button-light:hover {
+  border-color: #e6d2ba;
+  background: #e6d2ba;
+  color: var(--kaaru-forest-deep);
+}
+
+.storefront-footer {
+  background: #f0ece2;
+}
+
+.footer-link-column a,
+.footer-bottom a {
+  font-size: 12px;
+}
+
+.footer-bottom {
+  font-size: 10px;
+}
+
+/* Product detail: improve purchase confidence and reading rhythm. */
+.product-detail-page {
+  background: var(--kaaru-paper);
+}
+
+.product-detail-breadcrumb {
+  min-height: 58px;
+  color: #777f74;
+  font-size: 12px;
+}
+
+.product-detail-main {
+  gap: clamp(36px, 5vw, 80px);
+}
+
+.product-detail-image {
+  border-radius: var(--kaaru-radius-lg);
+  background: #e8e1d5;
+}
+
+.product-detail-copy,
+.product-detail-information {
+  color: var(--kaaru-ink);
+}
+
+.product-detail-main button,
+.product-detail-main a {
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+/* Customer order journal: preserve the calm tone, raise legibility. */
+.orders-page {
+  --orders-ink: var(--kaaru-ink);
+  --orders-muted: #687067;
+  --orders-rust: #9d6045;
+  --orders-olive: var(--kaaru-forest);
+  --orders-line: var(--kaaru-line);
+}
+
+.orders-announcement {
+  font-size: 10px;
+}
+
+.orders-header {
+  min-height: 82px;
+  background: rgba(250, 248, 242, 0.72);
+}
+
+.orders-nav {
+  gap: 30px;
+}
+
+.orders-nav a,
+.orders-nav span {
+  color: #626c62;
+  font-size: 13px;
+}
+
+.orders-header-shop {
+  min-height: 42px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.orders-kicker {
+  font-size: 10px;
+}
+
+.orders-hero-description,
+.orders-section-description {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.orders-content {
+  padding-top: 64px;
+}
+
+.orders-order-link,
+.orders-order-reference-link {
+  font-size: 11px;
+}
+
+.orders-detail-label,
+.orders-shipment-summary .orders-detail-label {
+  font-size: 10px;
+}
+
+.orders-order-card,
+.orders-shipment,
+.orders-hero-note {
+  border-radius: var(--kaaru-radius-md);
+}
+
+.orders-status,
+.orders-shipment-status {
+  font-size: 11px;
+}
+
+.payment-result-card {
+  border-radius: var(--kaaru-radius-lg);
+  background: var(--kaaru-paper-raised);
+  box-shadow: var(--kaaru-shadow-soft);
+}
+
+.payment-result-description {
+  color: #657066;
+  font-size: 14px;
+}
+
+.payment-result-details strong {
+  font-size: 12px;
+}
+
+.payment-result-disclaimer {
+  font-size: 11px;
+}
+
+/* Seller Studio: a calmer workspace with clearer hierarchy and stronger controls. */
+.seller-shell {
+  background: #f4f1e9;
+  color: var(--kaaru-ink);
+}
+
+.seller-sidebar,
+.admin-sidebar {
+  background: var(--kaaru-forest-deep);
+}
+
+.seller-sidebar {
+  padding-inline: 21px;
+}
+
+.seller-nav {
+  gap: 22px;
+}
+
+.seller-nav-link {
+  min-height: 46px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.seller-nav-link.is-active {
+  background: #3a5141;
+}
+
+.seller-nav-label {
+  font-size: 9px;
+}
+
+.seller-topbar,
+.admin-topbar {
+  background: rgba(252, 251, 247, 0.9);
+  backdrop-filter: blur(12px);
+}
+
+.seller-content {
+  padding-top: clamp(32px, 4vw, 52px);
+}
+
+.seller-page-heading h1,
+.seller-gate-card h1 {
+  line-height: 1.03;
+}
+
+.seller-page-heading p {
+  color: #667066;
+  font-size: 14px;
+}
+
+.seller-kicker {
+  font-size: 10px;
+}
+
+.seller-button,
+.admin-button {
+  min-height: 42px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.seller-button--primary,
+.admin-button--primary {
+  background: var(--kaaru-forest);
+  border-color: var(--kaaru-forest);
+}
+
+.seller-welcome {
+  border-radius: var(--kaaru-radius-lg);
+}
+
+.seller-stat,
+.seller-panel,
+.admin-metric,
+.admin-panel {
+  border-radius: var(--kaaru-radius-md);
+  background: var(--kaaru-paper-raised);
+  box-shadow: 0 4px 15px rgba(41, 48, 39, 0.035);
+}
+
+.seller-stat {
+  padding: 19px;
+}
+
+.seller-stat-head,
+.seller-stat > p,
+.seller-table-count,
+.seller-muted {
+  font-size: 11px;
+}
+
+.seller-stat > strong {
+  font-size: clamp(23px, 2.2vw, 31px);
+}
+
+.seller-section-heading h2,
+.admin-section-title h2 {
+  color: var(--kaaru-ink);
+}
+
+.seller-section-heading p,
+.admin-section-title p {
+  color: #727a70;
+  font-size: 11px;
+}
+
+.seller-table th,
+.admin-table-frame th {
+  font-size: 10px;
+}
+
+.seller-table td,
+.admin-table-frame td {
+  color: #566257;
+  font-size: 12px;
+}
+
+.seller-table td strong,
+.admin-table-frame td strong {
+  font-size: 12px;
+}
+
+.seller-cell-note,
+.seller-product-cell small,
+.admin-row-note {
+  font-size: 10px;
+}
+
+.seller-status,
+.admin-status {
+  min-height: 25px;
+  border-radius: 999px;
+  font-size: 10px;
+}
+
+.seller-field > span,
+.admin-field > span {
+  font-size: 10px;
+}
+
+.seller-field input,
+.seller-field select,
+.seller-field textarea,
+.admin-field input,
+.admin-field textarea,
+.admin-select,
+.admin-search {
+  min-height: 44px;
+  border-radius: var(--kaaru-radius-sm);
+  background: #fffefa;
+  color: var(--kaaru-ink);
+  font-size: 13px;
+}
+
+.seller-field textarea,
+.admin-field textarea {
+  min-height: 112px;
+}
+
+.seller-alert,
+.admin-inline-warning {
+  border-radius: var(--kaaru-radius-sm);
+  font-size: 12px;
+}
+
+.seller-empty p,
+.admin-empty p,
+.admin-muted-copy {
+  color: #687268;
+  font-size: 12px;
+}
+
+.seller-pagination-note,
+.admin-pager {
+  font-size: 11px;
+}
+
+/* Admin office: more readable operational surfaces. */
+.admin-shell {
+  background: #f4f1e9;
+  color: var(--kaaru-ink);
+}
+
+.admin-sidebar {
+  padding-inline: 20px;
+}
+
+.admin-nav-link {
+  min-height: 46px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.admin-nav-caption,
+.admin-overline {
+  font-size: 9px;
+}
+
+.admin-content {
+  padding-top: clamp(32px, 4vw, 52px);
+}
+
+.admin-metric {
+  padding: 19px;
+}
+
+.admin-metric-top,
+.admin-live-indicator {
+  font-size: 10px;
+}
+
+.admin-metric > strong {
+  font-size: clamp(23px, 2vw, 29px);
+}
+
+.admin-refresh {
+  min-height: 40px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.admin-search input,
+.admin-filter-row,
+.admin-toolbar-copy span,
+.admin-helper {
+  font-size: 11px;
+}
+
+.admin-button--small {
+  min-height: 34px;
+  font-size: 10px;
+}
+
+.admin-detail-grid > div > span,
+.admin-detail-grid > div > strong {
+  font-size: 11px;
+}
+
+.admin-detail-list-row,
+.admin-audit-row p,
+.admin-audit-row small {
+  font-size: 11px;
+}
+
+/* Shared mobile navigation used by the storefront and shopping pages. */
+.kaaru-header-actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.kaaru-menu-toggle {
+  display: none;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #cfcabd;
+  border-radius: 999px;
+  background: #fbfaf6;
+  padding: 0 13px;
+  color: var(--kaaru-forest);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.kaaru-menu-toggle:hover {
+  border-color: var(--kaaru-forest);
+  background: #f0eee6;
+}
+
+.kaaru-menu-glyph {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.kaaru-mobile-nav {
+  position: relative;
+  z-index: 19;
+  display: none;
+  border: 1px solid rgba(48, 72, 58, 0.14);
+  border-top: 0;
+  background: #fcfbf7;
+  padding: 12px clamp(18px, 5vw, 30px) 18px;
+  box-shadow: 0 16px 28px rgba(34, 48, 38, 0.10);
+}
+
+.kaaru-mobile-nav a,
+.kaaru-mobile-nav button {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  border-bottom: 1px solid #e9e4d9;
+  background: transparent;
+  padding: 0 4px;
+  color: var(--kaaru-ink);
+  font-size: 14px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.kaaru-mobile-nav a:hover,
+.kaaru-mobile-nav button:hover {
+  color: var(--kaaru-clay);
+}
+
+.kaaru-mobile-nav-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 14px;
+}
+
+.kaaru-mobile-nav-actions a,
+.kaaru-mobile-nav-actions button {
+  min-height: 44px;
+  justify-content: center;
+  border: 1px solid #d8d2c5;
+  border-radius: 999px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 650;
+  text-align: center;
+}
+
+.kaaru-mobile-nav-actions a:last-child,
+.kaaru-mobile-nav-actions button {
+  border-color: var(--kaaru-forest);
+  background: var(--kaaru-forest);
+  color: #fffaf1;
+}
+
+@media (max-width: 760px) {
+  .storefront-header {
+    min-height: 72px;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+    padding-inline: 18px;
+  }
+
+  .storefront-nav {
+    display: none;
+  }
+
+  .header-account-links {
+    gap: 10px;
+  }
+
+  .kaaru-menu-toggle {
+    display: inline-flex;
+  }
+
+  .kaaru-mobile-nav {
+    display: grid;
+  }
+
+  .kaaru-header-actions .header-account-links > a[href="/orders"] {
+    display: none;
+  }
+
+  .storefront-header .header-join {
+    min-height: 40px;
+    padding-inline: 13px;
+    font-size: 11px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(58px, 11vw, 86px);
+  }
+
+  .hero-description,
+  .section-intro,
+  .maker-description {
+    font-size: 14px;
+  }
+
+  .collection-card-copy,
+  .catalog-product-grid .collection-card-copy {
+    padding: 14px 12px 17px;
+  }
+
+  .product-card-overline,
+  .catalog-product-grid .product-card-overline {
+    font-size: 9px;
+  }
+
+  .product-rating,
+  .catalog-product-grid .product-rating {
+    font-size: 10px;
+  }
+
+  .product-price,
+  .catalog-product-grid .product-price {
+    font-size: 12px;
+  }
+
+  .seller-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .seller-sidebar {
+    padding: 16px 18px 12px;
+  }
+
+  .seller-nav {
+    flex-direction: row;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 7px;
+  }
+
+  .seller-nav-group {
+    flex-direction: row;
+    flex: 0 0 auto;
+    gap: 4px;
+  }
+
+  .seller-nav-label {
+    display: none;
+  }
+
+  .seller-nav-link {
+    min-height: 40px;
+    flex: 0 0 auto;
+    padding-inline: 12px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 520px) {
+  .storefront-header {
+    min-height: 68px;
+    padding-inline: 14px;
+  }
+
+  .storefront-header .brand-word {
+    font-size: 31px;
+  }
+
+  .header-account-links {
+    gap: 8px;
+  }
+
+  .header-signin {
+    font-size: 11px;
+  }
+
+  .storefront-header .header-join {
+    min-height: 38px;
+    padding-inline: 11px;
+  }
+
+  .kaaru-menu-toggle {
+    min-height: 38px;
+    gap: 6px;
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+
+  .kaaru-mobile-nav-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .storefront .eyebrow {
+    font-size: 9px;
+  }
+
+  .hero-description,
+  .section-intro,
+  .maker-description {
+    font-size: 13px;
+  }
+
+  .collection-grid,
+  .catalog-product-grid {
+    column-gap: 10px;
+    row-gap: 18px;
+  }
+
+  .collection-card-copy,
+  .catalog-product-grid .collection-card-copy {
+    padding: 12px 10px 15px;
+  }
+
+  .collection-card h3,
+  .catalog-product-grid .collection-card h3 {
+    font-size: 17px;
+  }
+
+  .product-price,
+  .catalog-product-grid .product-price {
+    font-size: 12px;
+  }
+
+  .orders-nav {
+    display: none;
+  }
+
+  .orders-header {
+    min-height: 70px;
+  }
+
+  .orders-hero-description,
+  .orders-section-description {
+    font-size: 13px;
+  }
+
+  .seller-content,
+  .admin-content {
+    padding-inline: 16px;
+  }
+
+  .seller-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .seller-page-heading p {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import FeaturedCollection from "@/components/storefront/featured-collection";
+import HeroProductGrid from "@/components/storefront/hero-product-grid";
 import RoleAwareHeader from "@/components/storefront/role-aware-header";
 
 export const metadata: Metadata = {
@@ -41,55 +42,52 @@ export default function Home() {
           </p>
 
           <h1 id="hero-title">
-            A little more
+            Where every
             <br />
-            meaning in the
+            piece <em>tells a</em>
             <br />
-            <em>everyday.</em>
+            <em>story.</em>
           </h1>
 
           <p className="hero-description">
-            Find useful, beautiful pieces made by independent makers. The kind
-            of things that feel good to bring home — and even better to use.
+            Discover thoughtful home décor and everyday pieces made by
+            independent artisans. Natural materials, considered details, and
+            a story in every piece.
           </p>
 
           <div className="hero-actions">
             <a className="button-dark" href="#collection">
-              Browse the collection <span aria-hidden="true">↗</span>
+              Shop the collection <span aria-hidden="true">↗</span>
             </a>
             <a className="button-underlined" href="#our-approach">
-              Why handmade matters
+              Our story
             </a>
           </div>
 
           <div className="hero-footnote">
             <span className="hero-footnote-symbol" aria-hidden="true">✳</span>
-            <p>Small details. Good stories. Useful things.</p>
+            <p>Made slowly. Chosen thoughtfully. Meant to be lived with.</p>
           </div>
         </div>
 
-        <figure className="hero-image">
-          <Image
-            src="https://images.unsplash.com/photo-1679246649830-66e3a7382257?auto=format&fit=crop&w=1800&q=88"
-            alt="A craftsperson shaping a clay vessel on a pottery wheel"
-            fill
-            priority
-            unoptimized
-            sizes="(max-width: 760px) 100vw, 56vw"
-          />
-          <div className="hero-image-topline">
-            <span>IN THE MAKING</span>
-            <span>A MOMENT FROM THE STUDIO</span>
+        <section className="hero-collection-panel" aria-labelledby="hero-products-title">
+        <div className="hero-collection-heading">
+          <div>
+            <p className="eyebrow">
+              <span className="eyebrow-rule" />
+              A LOOK INSIDE THE COLLECTION
+            </p>
+            <h2 id="hero-products-title">Made to be <em>loved.</em></h2>
           </div>
-          <div className="hero-image-bottom">
-            <p>Made by hand.<br /><em>Made to be lived with.</em></p>
-            <span className="hero-image-index">01 / KAARU</span>
-          </div>
-          <div className="hero-image-note">
-            <span className="hero-image-note-mark" aria-hidden="true">✳</span>
-            <span>A GOOD THING<br />TAKES A LITTLE TIME.</span>
-          </div>
-        </figure>
+          <Link className="hero-collection-link" href="/products">
+            Shop all <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+        <HeroProductGrid />
+        <p className="hero-collection-note">
+          A few favourites from independent hands, made for everyday life.
+        </p>
+      </section>
       </section>
 
       <div className="storefront-principles" aria-label="What matters at Kaaru">

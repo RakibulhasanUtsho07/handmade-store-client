@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import "./seller.css";
 import "./admin.css";
+import "./kaaru-design-system.css";
 
 const geist = Geist({
   variable: "--font-geist-sans",

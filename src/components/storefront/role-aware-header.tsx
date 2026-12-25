@@ -107,7 +107,7 @@ export default function RoleAwareHeader({ variant = "storefront", active }: Head
 
   const signOutButton = (
     <button
-      className={isShopping ? styles.headerCart : "header-join"}
+      className={isShopping ? `${styles.headerCart} kaaru-header-signout` : "header-join kaaru-header-signout"}
       type="button"
       onClick={() => void handleSignOut()}
       disabled={signingOut}
@@ -169,7 +169,7 @@ export default function RoleAwareHeader({ variant = "storefront", active }: Head
         </Link>
       ))}
       <div className="kaaru-mobile-nav-actions">
-        <Link href="/cart" onClick={() => setIsMenuOpen(false)}>Your bag</Link>
+        {(!user || user.role === "customer") ? <Link href="/cart" onClick={() => setIsMenuOpen(false)}>Your bag</Link> : null}
         {user ? signOutButton : (
           <>
             <Link href="/login" onClick={() => setIsMenuOpen(false)}>Sign in</Link>

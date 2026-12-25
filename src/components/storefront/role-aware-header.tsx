@@ -117,7 +117,7 @@ export default function RoleAwareHeader({ variant = "storefront", active }: Head
   );
 
   const actions = isShopping ? (
-    <div className={styles.headerActions}>
+    <div className={`${styles.headerActions} kaaru-desktop-header-actions`}>
       {isChecking ? (
         <span className="kaaru-auth-placeholder" aria-label="Checking account status" />
       ) : user ? (

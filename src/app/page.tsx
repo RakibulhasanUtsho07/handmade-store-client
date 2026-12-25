@@ -38,7 +38,7 @@ export default function Home() {
         <div className="hero-copy">
           <p className="eyebrow">
             <span className="eyebrow-rule" />
-            THOUGHTFUL THINGS, MADE BY HAND
+            HANDCRAFTED WITH LOVE
           </p>
 
           <h1 id="hero-title">

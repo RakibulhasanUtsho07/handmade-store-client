@@ -309,7 +309,7 @@ export default function CustomerCheckoutPage({
                     placeholder="+880 1XXX-XXXXXX"
                     minLength={7}
                     maxLength={20}
-                    pattern="^\+?[0-9][0-9\s()-]*$"
+                    pattern="^\+?[0-9](?:[0-9]|\s|\(|\)|-)*$"
                     title="Enter a valid phone number."
                     required
                     value={phone}

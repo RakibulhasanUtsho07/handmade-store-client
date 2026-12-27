@@ -3008,7 +3008,7 @@ button:disabled {
 
 .payment-result-card::before {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   top: 0;
   right: 0;
   left: 0;
@@ -3019,7 +3019,7 @@ button:disabled {
 
 .payment-result-card::after {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   top: -160px;
   right: -150px;
   width: 330px;
@@ -3032,6 +3032,11 @@ button:disabled {
 
 .payment-result-card.is-failed::before {
   background: linear-gradient(90deg, #a05e4b, #c69675, #e8dfcd);
+}
+
+.payment-result-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .payment-result-card.is-review::before,

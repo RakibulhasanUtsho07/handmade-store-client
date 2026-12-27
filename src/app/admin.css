@@ -206,7 +206,7 @@
 .admin-overview-hero::before,
 .admin-overview-hero::after {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   border: 1px solid rgba(242, 228, 205, .11);
   border-radius: 50%;
   content: "";
@@ -318,6 +318,7 @@
 
 .admin-overview-hero-art {
   position: relative;
+  z-index: 1;
   display: grid;
   min-height: 205px;
   place-items: center;

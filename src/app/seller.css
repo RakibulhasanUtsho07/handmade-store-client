@@ -215,7 +215,7 @@
 
 .seller-shell .seller-welcome::before {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   top: -42%;
   right: 18%;
   width: 410px;
@@ -228,7 +228,7 @@
 
 .seller-shell .seller-welcome::after {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0;
   background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.035) 52%, transparent 72%);
   content: "";
@@ -238,10 +238,12 @@
 }
 
 .seller-shell .seller-welcome-copy {
+  z-index: 2;
   animation: seller-copy-arrive 650ms 90ms cubic-bezier(.2,.7,.2,1) both;
 }
 
 .seller-shell .seller-welcome-aside {
+  z-index: 2;
   background:
     radial-gradient(circle at center, rgba(222, 202, 173, .12), transparent 55%),
     linear-gradient(145deg, rgba(255,255,255,.045), transparent 65%),

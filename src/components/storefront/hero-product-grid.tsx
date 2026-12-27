@@ -17,8 +17,9 @@ const priceFormatter = new Intl.NumberFormat("en-BD", {
 
 function formatCategory(category: string): string {
   return category
-    .replace(/[-_]+/g, " ")
-    .replace(/\\b\\w/g, (letter) => letter.toUpperCase());
+    .split(/[-_]+/)
+    .map((word) => (word ? word[0].toUpperCase() + word.slice(1) : word))
+    .join(" ");
 }
 
 export default function HeroProductGrid() {

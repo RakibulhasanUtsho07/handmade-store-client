@@ -641,6 +641,35 @@ export default function AdminWorkspace({ section }: AdminWorkspaceProps) {
 
     return (
       <>
+        <section className="admin-overview-hero" aria-labelledby="admin-overview-hero-title">
+          <div className="admin-overview-hero-copy">
+            <span className="admin-overview-hero-kicker">THE MARKETPLACE OFFICE · LIVE OVERVIEW</span>
+            <h2 id="admin-overview-hero-title">Care for the<br /><em>whole marketplace.</em></h2>
+            <p>Keep the people, pieces and payments moving with a clear view of what needs attention today.</p>
+            <div className="admin-overview-hero-actions">
+              <Link href="/admin/payments" className="admin-overview-hero-primary">
+                Review payment queue
+                <span>{(stats?.payments.byStatus.under_review ?? 0).toLocaleString("en-BD")} awaiting ↗</span>
+              </Link>
+              <Link href="/admin/users" className="admin-overview-hero-secondary">Meet the community ↗</Link>
+            </div>
+          </div>
+          <div className="admin-overview-hero-art" aria-hidden="true">
+            <span className="admin-overview-hero-orbit admin-overview-hero-orbit--outer" />
+            <span className="admin-overview-hero-orbit admin-overview-hero-orbit--inner" />
+            <span className="admin-overview-hero-spark">✳</span>
+            <div className="admin-overview-hero-counter">
+              <span>PAYMENTS TO REVIEW</span>
+              <strong>{(stats?.payments.byStatus.under_review ?? 0).toLocaleString("en-BD")}</strong>
+              <small>Marketplace stewardship</small>
+            </div>
+          </div>
+          <div className="admin-overview-hero-foot">
+            <span>KAARU · OBJECTS WITH ORIGIN</span>
+            <span>BUILT AROUND PEOPLE, NOT VOLUME</span>
+          </div>
+        </section>
+
         <div className="admin-metrics admin-metrics--six">
           <Metric label="Gross revenue" value={money(stats?.financials.grossRevenue ?? 0)} note="Paid orders in the selected period" mark="৳" />
           <Metric label="Orders" value={(stats?.orders.total ?? 0).toLocaleString("en-BD")} note="All order records" mark="↗" />

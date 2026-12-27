@@ -108,6 +108,14 @@ export default function PaymentResult({
         ? "The store has not recorded a successful payment for this order. Visit My Orders to see its latest status before trying again."
         : "We have not received a confirmed payment status for this order yet. Check the store record before attempting another payment.";
 
+  const nextStep = isPaid
+    ? "Your order is recorded. Follow its progress in My Orders as the maker prepares your piece."
+    : isUnderReview
+      ? "Give the review time to finish. Check My Orders again before taking any payment action."
+      : isFailed
+        ? "Open My Orders and confirm the latest record before trying payment again."
+        : "A redirect is not proof of payment. Check My Orders before attempting another payment.";
+
   return (
     <main className="orders-page payment-result-page">
       <div className="orders-announcement">
@@ -128,7 +136,7 @@ export default function PaymentResult({
       </header>
 
       <section className="payment-result-wrap">
-        <div className="payment-result-card">
+        <div className={"payment-result-card" + (isLoading ? " is-loading" : "") + (isPaid ? " is-paid" : "") + (isUnderReview ? " is-review" : "") + (isFailed ? " is-failed" : "")}>
           <span className={"payment-result-symbol" + (isPaid ? " is-success" : "")} aria-hidden="true">
             {isLoading ? "✳" : isPaid ? "✓" : isUnderReview ? "…" : "↗"}
           </span>
@@ -163,6 +171,14 @@ export default function PaymentResult({
                 <div>
                   <span className="orders-detail-label">ORDER AMOUNT</span>
                   <strong>{formatPrice(order.payment.amount)}</strong>
+                </div>
+              </div>
+
+              <div className="payment-result-next-step" role="note">
+                <span className="payment-result-next-step-mark" aria-hidden="true">↗</span>
+                <div>
+                  <span>WHAT TO DO NEXT</span>
+                  <p>{nextStep}</p>
                 </div>
               </div>
 

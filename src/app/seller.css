@@ -200,3 +200,228 @@
 @media(max-width:760px){.seller-shell{display:flex;flex-direction:column}.seller-sidebar{position:relative;width:100%;height:auto;overflow:visible;padding:17px 20px 11px}.seller-sidebar-rule{display:none}.seller-nav{flex-direction:row;gap:20px;margin-top:16px;overflow-x:auto;scrollbar-width:none}.seller-nav::-webkit-scrollbar{display:none}.seller-nav-group{flex-direction:row;align-items:center;gap:4px;flex:0 0 auto}.seller-nav-label{display:none}.seller-nav-link{min-height:36px;gap:7px;padding:0 9px;font-size:9px;white-space:nowrap}.seller-nav-link.is-active:before{top:auto;right:8px;bottom:0;left:8px;width:auto;height:2px}.seller-nav-link>i{display:none}.seller-nav-icon{width:15px;height:15px;font-size:13px}.seller-sidebar-bottom{display:none}.seller-topbar{height:61px;padding:0 20px}.seller-topbar-user small{display:none}.seller-content{padding:28px 20px 18px}.seller-page-heading{align-items:flex-start;flex-direction:column;margin-bottom:21px}.seller-page-heading h1{font-size:42px}.seller-welcome{grid-template-columns:1fr}.seller-welcome-aside{display:none}.seller-welcome-copy{padding:25px 26px 27px}.seller-welcome h2{font-size:47px}.seller-overview-grid,.seller-form-layout{grid-template-columns:1fr}.seller-form-aside{position:static;min-height:210px}.seller-shipment-row{grid-template-columns:1fr;gap:11px}.seller-shipment-meta{flex-direction:row;align-items:center;justify-content:flex-start}.seller-shipment-actions{grid-column:auto;justify-content:flex-start}.seller-inventory-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.seller-inventory-strip>div:nth-child(2){border-right:0}.seller-inventory-strip>div:nth-child(-n+2){border-bottom:1px solid #e8e6de}}
 @media(max-width:480px){.seller-brand-caption{font-size:7px}.seller-brand-word{font-size:25px}.seller-topbar-overline{font-size:7px}.seller-topbar-breadcrumb{font-size:9px}.seller-topbar{padding:0 14px}.seller-avatar{width:29px;height:29px}.seller-topbar-user{gap:7px}.seller-content{padding-right:14px;padding-left:14px}.seller-page-heading h1{font-size:37px}.seller-stat-grid{grid-template-columns:1fr 1fr;gap:8px}.seller-stat{padding:13px 12px}.seller-stat-head{font-size:8px}.seller-stat>strong{font-size:21px}.seller-stat>p{font-size:8px}.seller-section-heading{padding:16px 15px 14px}.seller-section-heading h2{font-size:20px}.seller-table th,.seller-table td{padding-right:12px;padding-left:12px}.seller-form-grid{grid-template-columns:1fr;gap:17px}.seller-form-footer{align-items:flex-start;flex-direction:column;margin-right:15px;margin-left:15px}.seller-field{margin-right:15px;margin-left:15px}.seller-toggle{margin-right:15px;margin-left:15px}.seller-page-heading>.seller-button{width:100%}.seller-payout-intro{align-items:flex-start;flex-direction:column;padding:17px}.seller-footer{flex-direction:column;font-size:7px}.seller-gate-card{padding:29px}.seller-chart{padding-right:9px;padding-left:9px}.seller-chart-bars{gap:5px}.seller-chart-date{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.seller-shell *, .seller-shell *:before,.seller-shell *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Seller Studio — a more tactile dashboard with gentle, purposeful motion. */
+.seller-shell .seller-welcome {
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(circle at 82% 28%, rgba(213, 181, 147, 0.16), transparent 28%),
+    linear-gradient(118deg, #293b30 0%, #35483a 50%, #465746 100%);
+  box-shadow: 0 22px 55px rgba(39, 52, 40, 0.12);
+  animation: seller-panel-arrive 650ms cubic-bezier(.2,.7,.2,1) both;
+}
+
+.seller-shell .seller-welcome::before {
+  position: absolute;
+  z-index: -1;
+  top: -42%;
+  right: 18%;
+  width: 410px;
+  height: 410px;
+  border: 1px solid rgba(239, 224, 201, 0.1);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.seller-shell .seller-welcome::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.035) 52%, transparent 72%);
+  content: "";
+  transform: translateX(-100%);
+  animation: seller-welcome-sheen 1.25s 350ms ease-out both;
+  pointer-events: none;
+}
+
+.seller-shell .seller-welcome-copy {
+  animation: seller-copy-arrive 650ms 90ms cubic-bezier(.2,.7,.2,1) both;
+}
+
+.seller-shell .seller-welcome-aside {
+  background:
+    radial-gradient(circle at center, rgba(222, 202, 173, .12), transparent 55%),
+    linear-gradient(145deg, rgba(255,255,255,.045), transparent 65%),
+    #405341;
+}
+
+.seller-shell .seller-orbit--one {
+  animation: seller-orbit-drift 34s linear infinite;
+}
+
+.seller-shell .seller-orbit--two {
+  border-style: dashed;
+  animation: seller-orbit-drift 25s linear infinite reverse;
+}
+
+.seller-shell .seller-aside-number {
+  text-shadow: 0 9px 30px rgba(0, 0, 0, .12);
+  animation: seller-number-arrive 850ms 180ms cubic-bezier(.16,1,.3,1) both;
+}
+
+.seller-shell .seller-stat {
+  position: relative;
+  overflow: hidden;
+  border-radius: 11px;
+  box-shadow: 0 5px 18px rgba(50, 58, 45, .025);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  animation: seller-panel-arrive 560ms cubic-bezier(.2,.7,.2,1) both;
+}
+
+.seller-shell .seller-stat:nth-child(2) { animation-delay: 70ms; }
+.seller-shell .seller-stat:nth-child(3) { animation-delay: 140ms; }
+.seller-shell .seller-stat:nth-child(4) { animation-delay: 210ms; }
+
+.seller-shell .seller-stat::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #809174, #c09a78, transparent);
+  content: "";
+  opacity: .75;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms ease;
+}
+
+.seller-shell .seller-stat:hover {
+  border-color: #c9cfc0;
+  box-shadow: 0 15px 32px rgba(48, 59, 45, .08);
+  transform: translateY(-4px);
+}
+
+.seller-shell .seller-stat:hover::after {
+  transform: scaleX(1);
+}
+
+.seller-shell .seller-stat-icon {
+  transition: color 220ms ease, background 220ms ease, transform 260ms ease;
+}
+
+.seller-shell .seller-stat:hover .seller-stat-icon {
+  transform: rotate(-8deg) scale(1.06);
+  background: #eef0e8;
+  color: #52694e;
+}
+
+.seller-shell .seller-panel {
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(50, 58, 45, .025);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+  animation: seller-panel-arrive 620ms 120ms cubic-bezier(.2,.7,.2,1) both;
+}
+
+.seller-shell .seller-panel:hover {
+  border-color: #d0d3c8;
+  box-shadow: 0 12px 28px rgba(48, 59, 45, .055);
+}
+
+.seller-shell .seller-chart-bar-wrap span {
+  transform: scaleY(0);
+  transform-origin: bottom;
+  animation: seller-chart-rise 760ms cubic-bezier(.18,.75,.22,1) both;
+}
+
+.seller-shell .seller-chart-column:nth-child(2) .seller-chart-bar-wrap span { animation-delay: 55ms; }
+.seller-shell .seller-chart-column:nth-child(3) .seller-chart-bar-wrap span { animation-delay: 110ms; }
+.seller-shell .seller-chart-column:nth-child(4) .seller-chart-bar-wrap span { animation-delay: 165ms; }
+.seller-shell .seller-chart-column:nth-child(5) .seller-chart-bar-wrap span { animation-delay: 220ms; }
+.seller-shell .seller-chart-column:nth-child(6) .seller-chart-bar-wrap span { animation-delay: 275ms; }
+.seller-shell .seller-chart-column:nth-child(7) .seller-chart-bar-wrap span { animation-delay: 330ms; }
+
+.seller-shell .seller-table tbody tr {
+  transition: background 160ms ease, box-shadow 160ms ease;
+}
+
+.seller-shell .seller-table tbody tr:hover {
+  box-shadow: inset 2px 0 #a98565;
+}
+
+.seller-shell .seller-row-actions a,
+.seller-shell .seller-row-actions button {
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.seller-shell .seller-row-actions a:hover,
+.seller-shell .seller-row-actions button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+@keyframes seller-panel-arrive {
+  from { opacity: 0; transform: translateY(13px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes seller-copy-arrive {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes seller-welcome-sheen {
+  to { transform: translateX(100%); }
+}
+
+@keyframes seller-orbit-drift {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes seller-number-arrive {
+  from { opacity: 0; transform: translateY(12px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes seller-chart-rise {
+  to { transform: scaleY(1); }
+}
+
+@media (max-width: 760px) {
+  .seller-shell .seller-welcome::before {
+    right: -48%;
+  }
+
+  .seller-shell .seller-welcome::after {
+    animation-duration: .9s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seller-shell .seller-welcome,
+  .seller-shell .seller-welcome-copy,
+  .seller-shell .seller-welcome-aside,
+  .seller-shell .seller-aside-number,
+  .seller-shell .seller-stat,
+  .seller-shell .seller-panel,
+  .seller-shell .seller-chart-bar-wrap span {
+    animation: none !important;
+  }
+
+  .seller-shell .seller-welcome::after {
+    display: none;
+  }
+
+  .seller-shell .seller-orbit--one,
+  .seller-shell .seller-orbit--two {
+    animation: none !important;
+  }
+
+  .seller-shell .seller-stat,
+  .seller-shell .seller-panel,
+  .seller-shell .seller-table tbody tr,
+  .seller-shell .seller-row-actions a,
+  .seller-shell .seller-row-actions button {
+    transition: none !important;
+  }
+
+  .seller-shell .seller-stat:hover,
+  .seller-shell .seller-stat:hover .seller-stat-icon,
+  .seller-shell .seller-row-actions a:hover,
+  .seller-shell .seller-row-actions button:hover:not(:disabled) {
+    transform: none;
+  }
+}

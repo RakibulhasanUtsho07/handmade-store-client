@@ -200,7 +200,7 @@
   box-shadow: 0 20px 48px rgba(39, 53, 42, .12);
   color: #f7f2e8;
   isolation: isolate;
-  animation: admin-hero-arrive 650ms cubic-bezier(.2,.7,.2,1) both;
+  animation: admin-hero-arrive 650ms cubic-bezier(.2,.7,.2,1) backwards;
 }
 
 .admin-overview-hero::before,
@@ -233,7 +233,7 @@
   position: relative;
   z-index: 2;
   max-width: 610px;
-  animation: admin-copy-arrive 650ms 100ms cubic-bezier(.2,.7,.2,1) both;
+  animation: admin-copy-arrive 650ms 100ms cubic-bezier(.2,.7,.2,1) backwards;
 }
 
 .admin-overview-hero-kicker {
@@ -369,7 +369,7 @@
   box-shadow: inset 0 0 32px rgba(238, 221, 196, .05), 0 16px 40px rgba(0,0,0,.08);
   backdrop-filter: blur(5px);
   text-align: center;
-  animation: admin-counter-arrive 850ms 160ms cubic-bezier(.16,1,.3,1) both;
+  animation: admin-counter-arrive 850ms 160ms cubic-bezier(.16,1,.3,1) backwards;
 }
 
 .admin-overview-hero-counter > span {
@@ -421,7 +421,7 @@
   border-radius: 10px;
   box-shadow: 0 5px 18px rgba(50, 58, 45, .025);
   transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
-  animation: admin-metric-arrive 560ms cubic-bezier(.2,.7,.2,1) both;
+  animation: admin-metric-arrive 560ms cubic-bezier(.2,.7,.2,1) backwards;
 }
 
 .admin-metrics > .admin-metric:nth-child(2) { animation-delay: 55ms; }
@@ -448,7 +448,7 @@
 
 .admin-page-body > .admin-overview-grid,
 .admin-page-body > .admin-panel {
-  animation: admin-panel-arrive 620ms 120ms cubic-bezier(.2,.7,.2,1) both;
+  animation: admin-panel-arrive 620ms 120ms cubic-bezier(.2,.7,.2,1) backwards;
 }
 
 .admin-chart-bar {
@@ -640,6 +640,10 @@
 
   .admin-nav-link:hover {
     padding-left: 11px;
+  }
+
+  .admin-chart-bar {
+    transform: scaleY(1);
   }
 
   .admin-metrics > .admin-metric:hover,

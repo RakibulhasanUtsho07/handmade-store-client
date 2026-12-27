@@ -100,7 +100,7 @@ export default function HeroProductGrid() {
   }
 
   return (
-    <div className="hero-product-grid">
+    <div className={products.length === 4 ? "hero-product-grid hero-product-grid--editorial" : "hero-product-grid"}>
       {products.map((product, index) => (
         <article className="hero-product-card" key={product.id}>
           <Link

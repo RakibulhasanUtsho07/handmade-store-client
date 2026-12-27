@@ -4,6 +4,7 @@ import "./globals.css";
 import "./seller.css";
 import "./admin.css";
 import "./kaaru-design-system.css";
+import "./home-experience.css";
 
 const geist = Geist({
   variable: "--font-geist-sans",

@@ -43,7 +43,7 @@ export default function Home() {
           <div className="group relative isolate min-h-[650px] overflow-hidden bg-[#354132] sm:min-h-[720px] lg:min-h-[790px]">
             <Image
               src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=2200&q=90"
-              alt="A warm, thoughtfully styled home with handmade objects and natural textures"
+              alt="Close-up of clay-covered hands shaping a handmade pot on a pottery wheel"
               fill
               priority
               unoptimized

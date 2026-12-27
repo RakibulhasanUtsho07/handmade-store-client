@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import FeaturedCollection from "@/components/storefront/featured-collection";
 import HeroProductGrid from "@/components/storefront/hero-product-grid";
+import ScrollReveal from "@/components/storefront/scroll-reveal";
 import RoleAwareHeader from "@/components/storefront/role-aware-header";
 
 export const metadata: Metadata = {
@@ -89,32 +90,47 @@ export default function Home() {
       </section>
 
       <div className="storefront-principles" aria-label="What matters at Kaaru">
-        <span>MADE BY INDEPENDENT HANDS</span>
-        <span className="principle-divider" aria-hidden="true">✳</span>
-        <span>EVERY PIECE HAS ITS OWN CHARACTER</span>
-        <span className="principle-divider" aria-hidden="true">✳</span>
-        <span>FOR EVERYDAY LIFE</span>
+        <div className="principles-track">
+          <div className="principles-group">
+            <span>MADE BY INDEPENDENT HANDS</span>
+            <span className="principle-divider" aria-hidden="true">✳</span>
+            <span>EVERY PIECE HAS ITS OWN CHARACTER</span>
+            <span className="principle-divider" aria-hidden="true">✳</span>
+            <span>FOR EVERYDAY LIFE</span>
+            <span className="principle-divider" aria-hidden="true">✳</span>
+          </div>
+          <div className="principles-group" aria-hidden="true">
+            <span>MADE BY INDEPENDENT HANDS</span>
+            <span className="principle-divider">✳</span>
+            <span>EVERY PIECE HAS ITS OWN CHARACTER</span>
+            <span className="principle-divider">✳</span>
+            <span>FOR EVERYDAY LIFE</span>
+            <span className="principle-divider">✳</span>
+          </div>
+        </div>
       </div>
 
       <section className="collection-section" id="collection" aria-labelledby="collection-title">
-        <div className="section-heading-row">
-          <div>
-            <p className="eyebrow">
-              <span className="eyebrow-rule" />
-              FIND SOMETHING YOU LOVE
+        <ScrollReveal className="collection-section-content">
+          <div className="section-heading-row">
+            <div>
+              <p className="eyebrow">
+                <span className="eyebrow-rule" />
+                FIND SOMETHING YOU LOVE
+              </p>
+              <h2 id="collection-title">
+                Good things,<br />
+                made by <em>hand.</em>
+              </h2>
+            </div>
+            <p className="section-intro">
+              From useful everyday pieces to something a little special, start
+              with what catches your eye. There is always another maker to meet.
             </p>
-            <h2 id="collection-title">
-              Good things,<br />
-              made by <em>hand.</em>
-            </h2>
           </div>
-          <p className="section-intro">
-            From useful everyday pieces to something a little special, start
-            with what catches your eye. There is always another maker to meet.
-          </p>
-        </div>
 
-        <FeaturedCollection />
+          <FeaturedCollection />
+        </ScrollReveal>
       </section>
 
       <section className="maker-section" id="our-approach" aria-labelledby="maker-title">
@@ -132,7 +148,7 @@ export default function Home() {
           </figcaption>
         </figure>
 
-        <div className="maker-copy">
+        <ScrollReveal className="maker-copy">
           <p className="eyebrow">
             <span className="eyebrow-rule" />
             WHY WE LOVE HANDMADE
@@ -165,10 +181,69 @@ export default function Home() {
           <a className="button-underlined maker-link" href="#collection">
             Take another look <span aria-hidden="true">↗</span>
           </a>
+        </ScrollReveal>
+      </section>
+
+      <section className="craft-journey" aria-labelledby="craft-journey-title">
+        <div className="craft-journey-grain" aria-hidden="true" />
+        <div className="craft-journey-topline">
+          <p className="eyebrow"><span className="eyebrow-rule" /> THE KAARU WAY</p>
+          <span>THOUGHTFULLY FOUND / 01—03</span>
+        </div>
+        <ScrollReveal className="craft-journey-heading">
+          <div>
+            <h2 id="craft-journey-title">
+              A little more<br />
+              <em>meaning in the everyday.</em>
+            </h2>
+          </div>
+          <p>
+            Handmade is not just how something is made. It is the feeling of
+            finding an object with a point of view — and giving it a place in
+            your own story.
+          </p>
+        </ScrollReveal>
+
+        <div className="craft-steps">
+          <ScrollReveal className="craft-step-card craft-step-card--material">
+            <span className="craft-step-number">01 / NOTICE</span>
+            <span className="craft-step-symbol craft-step-symbol--material" aria-hidden="true">◌</span>
+            <h3>Look a little closer.</h3>
+            <p>
+              The texture, the shape, the tiny details. Let the things you
+              notice guide what you bring home.
+            </p>
+            <a href="#collection">Explore the collection <span aria-hidden="true">↗</span></a>
+          </ScrollReveal>
+          <ScrollReveal className="craft-step-card craft-step-card--maker">
+            <span className="craft-step-number">02 / APPRECIATE</span>
+            <span className="craft-step-symbol craft-step-symbol--maker" aria-hidden="true">✳</span>
+            <h3>Value the human touch.</h3>
+            <p>
+              Every maker sees the world a little differently. That is what
+              gives handmade pieces their own character.
+            </p>
+            <a href="#our-approach">Why handmade <span aria-hidden="true">↗</span></a>
+          </ScrollReveal>
+          <ScrollReveal className="craft-step-card craft-step-card--home">
+            <span className="craft-step-number">03 / MAKE IT YOURS</span>
+            <span className="craft-step-symbol craft-step-symbol--home" aria-hidden="true">⌂</span>
+            <h3>Give it a place to belong.</h3>
+            <p>
+              Choose something you will use, keep close, and enjoy as part of
+              the everyday.
+            </p>
+            <a href="#collection">Find your next favourite <span aria-hidden="true">↗</span></a>
+          </ScrollReveal>
+        </div>
+        <div className="craft-journey-foot">
+          <span>GOOD THINGS TAKE A HUMAN TOUCH.</span>
+          <span aria-hidden="true">KAARU · EST. FOR EVERYDAY</span>
         </div>
       </section>
 
       <section className="closing-section" id="our-note" aria-labelledby="closing-title">
+        <ScrollReveal className="closing-content-reveal">
         <div className="closing-ornament" aria-hidden="true">
           <span />
           <span />
@@ -188,10 +263,11 @@ export default function Home() {
           Come on in <span aria-hidden="true">↗</span>
         </Link>
         <span className="closing-side-note">FOR THE MAKERS & THE PEOPLE WHO LOVE WHAT THEY MAKE</span>
+        </ScrollReveal>
       </section>
 
       <footer className="storefront-footer">
-        <div className="footer-main">
+        <ScrollReveal className="footer-main">
           <div className="footer-brand-column">
             <BrandMark />
             <p>Good things, made by hand.<br />For the everyday.</p>
@@ -215,7 +291,7 @@ export default function Home() {
             <span className="footer-label">A MARKETPLACE FOR HANDMADE</span>
             <p>For the makers<br />and the keepers.</p>
           </div>
-        </div>
+        </ScrollReveal>
 
         <div className="footer-bottom">
           <span>© 2026 KAARU</span>

@@ -16,15 +16,23 @@ export default function ScrollReveal({
   useEffect(() => {
     const element = elementRef.current;
 
-    if (!element) return;
-
-    if (
-      !("IntersectionObserver" in window) ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      setIsVisible(true);
-      setIsObserving(true);
+    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
+    }
+
+    const observingFrame = window.requestAnimationFrame(() => {
+      setIsObserving(true);
+    });
+
+    if (!("IntersectionObserver" in window)) {
+      const visibleFrame = window.requestAnimationFrame(() => {
+        setIsVisible(true);
+      });
+
+      return () => {
+        window.cancelAnimationFrame(observingFrame);
+        window.cancelAnimationFrame(visibleFrame);
+      };
     }
 
     const observer = new IntersectionObserver(
@@ -42,10 +50,12 @@ export default function ScrollReveal({
       },
     );
 
-    setIsObserving(true);
     observer.observe(element);
 
-    return () => observer.disconnect();
+    return () => {
+      window.cancelAnimationFrame(observingFrame);
+      observer.disconnect();
+    };
   }, []);
 
   return (

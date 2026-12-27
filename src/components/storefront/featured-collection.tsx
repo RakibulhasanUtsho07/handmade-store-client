@@ -199,7 +199,7 @@ export default function FeaturedCollection() {
   }
 
   return (
-    <div className="featured-collection">
+    <div className="featured-collection featured-collection--editorial">
       <div className="collection-toolbar">
         <div className="collection-filters" role="group" aria-label="Filter products by category">
           <button

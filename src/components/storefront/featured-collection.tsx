@@ -282,7 +282,7 @@ export default function FeaturedCollection() {
         </div>
       ) : products.length > 0 ? (
         <>
-          <div className="collection-grid">
+          <div className="collection-grid kaaru-editorial-grid">
             {products.map((product, index) => (
               <ProductCard key={product.id} product={product} index={index} />
             ))}

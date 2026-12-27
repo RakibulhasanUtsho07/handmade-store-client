@@ -18,7 +18,7 @@ const priceFormatter = new Intl.NumberFormat("en-BD", {
 function formatCategory(category: string): string {
   return category
     .replace(/[-_]+/g, " ")
-    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+    .replace(/\\b\\w/g, (letter) => letter.toUpperCase());
 }
 
 export default function HeroProductGrid() {
@@ -61,15 +61,16 @@ export default function HeroProductGrid() {
   if (status === "loading") {
     return (
       <div
-        className="hero-product-grid hero-product-grid--loading"
+        className="grid grid-cols-2 gap-3 md:grid-cols-4"
         aria-label="Loading the latest handmade pieces"
         aria-busy="true"
       >
         {Array.from({ length: 4 }, (_, index) => (
-          <div className="hero-product-skeleton" key={index}>
-            <span className="hero-product-skeleton-image" />
-            <span className="hero-product-skeleton-line hero-product-skeleton-line--short" />
-            <span className="hero-product-skeleton-line" />
+          <div className="animate-pulse" key={index}>
+            <div className="aspect-[1.08/1] bg-[#e4e1d7] sm:aspect-[1.18/1]" />
+            <div className="mt-3 h-2 w-1/3 bg-[#e4e1d7]" />
+            <div className="mt-2 h-3 w-3/4 bg-[#e4e1d7]" />
+            <div className="mt-2 h-2 w-1/4 bg-[#e4e1d7]" />
           </div>
         ))}
       </div>
@@ -78,57 +79,77 @@ export default function HeroProductGrid() {
 
   if (status === "error") {
     return (
-      <div className="hero-product-empty" role="alert">
-        <span className="hero-product-empty-mark" aria-hidden="true">✳</span>
-        <p>We couldn’t reach the latest pieces just now.</p>
-        <button type="button" onClick={retry}>
-          Try again <span aria-hidden="true">↗</span>
+      <div className="flex min-h-40 flex-col items-center justify-center gap-3 border border-dashed border-[#354132]/20 bg-white/40 px-5 py-8 text-center" role="alert">
+        <span aria-hidden="true" className="text-2xl text-[#a26043]">✳</span>
+        <p className="m-0 text-[12px] text-[#687366]">
+          We couldn’t reach the latest pieces just now.
+        </p>
+        <button
+          className="border-b border-[#354132]/40 pb-1 text-[10px] font-bold text-[#354132] transition-colors hover:border-[#a26043] hover:text-[#a26043]"
+          type="button"
+          onClick={retry}
+        >
+          Try again ↗
         </button>
-        <Link href="/products">Explore all pieces</Link>
+        <Link className="text-[10px] text-[#687366] underline underline-offset-4" href="/products">
+          Explore all pieces
+        </Link>
       </div>
     );
   }
 
   if (products.length === 0) {
     return (
-      <div className="hero-product-empty">
-        <span className="hero-product-empty-mark" aria-hidden="true">✳</span>
-        <p>The shelves are waiting for their first stories.</p>
-        <Link href="/products">Explore the marketplace <span aria-hidden="true">↗</span></Link>
+      <div className="flex min-h-40 flex-col items-center justify-center gap-3 border border-dashed border-[#354132]/20 bg-white/40 px-5 py-8 text-center">
+        <span aria-hidden="true" className="text-2xl text-[#a26043]">✳</span>
+        <p className="m-0 text-[12px] text-[#687366]">
+          The shelves are waiting for their first stories.
+        </p>
+        <Link className="text-[10px] font-bold text-[#354132] underline underline-offset-4" href="/products">
+          Explore the marketplace ↗
+        </Link>
       </div>
     );
   }
 
   return (
-    <div className={products.length === 4 ? "hero-product-grid hero-product-grid--editorial" : "hero-product-grid"}>
+    <div className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-4 md:gap-x-5">
       {products.map((product, index) => (
-        <article className="hero-product-card" key={product.id}>
+        <article className="group min-w-0" key={product.id}>
           <Link
-            className="hero-product-link"
+            className="block"
             href={"/products/" + product.id}
             aria-label={"View " + product.name}
           >
-            <div className="hero-product-image">
+            <div className="relative aspect-[1.08/1] overflow-hidden bg-[#e6e1d5] sm:aspect-[1.18/1]">
               <Image
                 src={product.imageUrl}
                 alt={product.name}
                 fill
                 unoptimized
-                sizes="(max-width: 760px) 44vw, (max-width: 1100px) 28vw, 22vw"
+                sizes="(max-width: 767px) 46vw, 23vw"
+                className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.055] motion-reduce:transition-none"
               />
-              <span className="hero-product-index">
+              <span className="absolute left-2 top-2 bg-[#f8f5ed]/90 px-2 py-1 text-[7px] font-bold tracking-[0.12em] text-[#354132]">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              {product.stock === 0 && (
-                <span className="hero-product-stock">Out of stock</span>
-              )}
+              {product.stock === 0 ? (
+                <span className="absolute bottom-2 left-2 bg-[#354132]/90 px-2 py-1 text-[7px] font-semibold text-white">
+                  Out of stock
+                </span>
+              ) : null}
+              <span className="absolute bottom-2 right-2 grid h-8 w-8 translate-y-2 place-items-center rounded-full bg-[#f8f5ed] text-base text-[#354132] opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                ↗
+              </span>
             </div>
-            <div className="hero-product-copy">
-              <span className="hero-product-category">
+            <div className="pt-3">
+              <span className="block truncate text-[7px] font-bold uppercase tracking-[0.15em] text-[#a26043]">
                 {formatCategory(product.category)}
               </span>
-              <strong className="hero-product-name">{product.name}</strong>
-              <span className="hero-product-price">
+              <strong className="mt-1 block line-clamp-1 font-[family-name:var(--serif)] text-[clamp(1rem,1.5vw,1.35rem)] font-normal leading-tight tracking-[-0.035em] text-[#354132] transition-colors group-hover:text-[#a26043]">
+                {product.name}
+              </strong>
+              <span className="mt-1.5 block text-[9px] font-semibold tabular-nums text-[#65745f]">
                 {priceFormatter.format(product.price)}
               </span>
             </div>

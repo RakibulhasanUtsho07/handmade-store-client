@@ -24,7 +24,7 @@ export default function ScrollReveal({
       setIsObserving(true);
     });
 
-    if (!("IntersectionObserver" in window)) {
+    if (typeof IntersectionObserver === "undefined") {
       const visibleFrame = window.requestAnimationFrame(() => {
         setIsVisible(true);
       });

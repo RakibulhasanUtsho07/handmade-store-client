@@ -262,8 +262,8 @@ export default function Home() {
         <Link className="button-light" href="/register">
           Come on in <span aria-hidden="true">↗</span>
         </Link>
-        <span className="closing-side-note">FOR THE MAKERS & THE PEOPLE WHO LOVE WHAT THEY MAKE</span>
         </ScrollReveal>
+        <span className="closing-side-note">FOR THE MAKERS & THE PEOPLE WHO LOVE WHAT THEY MAKE</span>
       </section>
 
       <footer className="storefront-footer">

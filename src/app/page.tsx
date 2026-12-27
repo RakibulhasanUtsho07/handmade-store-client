@@ -342,7 +342,14 @@ export default function Home() {
 
           <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#354132]/20 pt-5 text-[7px] font-semibold tracking-[0.15em] text-[#85877b]">
             <span>MADE WITH CARE, NOT IN A HURRY.</span>
-            <span>FOR THE PEOPLE BEHIND THE PIECES.</span>
+            <a
+              href="https://www.pexels.com/photo/artisan-woman-crafting-clay-pottery-outdoors-30564670/"
+              target="_blank"
+              rel="noreferrer"
+              className="transition-colors hover:text-[#a26043]"
+            >
+              PHOTO: SAMIUL HAQUE BHUYAN / PEXELS
+            </a>
           </div>
         </div>
       </section>

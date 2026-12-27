@@ -16,11 +16,13 @@ export default function ScrollReveal({
   className = "",
   direction = "up",
   threshold = 0.12,
+  delay = 0,
 }: {
   children: ReactNode;
   className?: string;
   direction?: RevealDirection;
   threshold?: number;
+  delay?: number;
 }) {
   const elementRef = useRef<HTMLDivElement>(null);
   const [isObserving, setIsObserving] = useState(false);
@@ -79,6 +81,7 @@ export default function ScrollReveal({
   return (
     <div
       ref={elementRef}
+      style={{ transitionDelay: isVisible ? `${delay}ms` : "0ms" }}
       className={[
         "will-change-[opacity,transform]",
         "transition-[opacity,transform]",

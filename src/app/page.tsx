@@ -42,11 +42,9 @@ export default function Home() {
           </p>
 
           <h1 id="hero-title">
-            Where every
-            <br />
-            piece <em>tells a</em>
-            <br />
-            <em>story.</em>
+            <span className="hero-title-mask"><span className="hero-title-line">Where every</span></span>
+            <span className="hero-title-mask"><span className="hero-title-line">piece <em>tells a</em></span></span>
+            <span className="hero-title-mask"><span className="hero-title-line"><em>story.</em></span></span>
           </h1>
 
           <p className="hero-description">

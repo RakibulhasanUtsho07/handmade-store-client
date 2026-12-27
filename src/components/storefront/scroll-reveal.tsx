@@ -2,12 +2,25 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+type RevealDirection = "up" | "left" | "right" | "zoom";
+
+const hiddenRevealClasses: Record<RevealDirection, string> = {
+  up: "translate-y-8 scale-[0.985] opacity-0",
+  left: "-translate-x-8 opacity-0",
+  right: "translate-x-8 opacity-0",
+  zoom: "scale-[0.96] opacity-0",
+};
+
 export default function ScrollReveal({
   children,
   className = "",
+  direction = "up",
+  threshold = 0.12,
 }: {
   children: ReactNode;
   className?: string;
+  direction?: RevealDirection;
+  threshold?: number;
 }) {
   const elementRef = useRef<HTMLDivElement>(null);
   const [isObserving, setIsObserving] = useState(false);
@@ -45,8 +58,8 @@ export default function ScrollReveal({
         }
       },
       {
-        threshold: 0.12,
-        rootMargin: "0px 0px -48px 0px",
+        threshold,
+        rootMargin: "0px 0px -56px 0px",
       },
     );
 
@@ -56,12 +69,12 @@ export default function ScrollReveal({
       window.cancelAnimationFrame(observingFrame);
       observer.disconnect();
     };
-  }, []);
+  }, [threshold]);
 
   const revealClasses =
     !isObserving || isVisible
-      ? "translate-y-0 opacity-100"
-      : "translate-y-7 opacity-0";
+      ? "translate-x-0 translate-y-0 scale-100 opacity-100"
+      : hiddenRevealClasses[direction];
 
   return (
     <div
@@ -69,8 +82,8 @@ export default function ScrollReveal({
       className={[
         "will-change-[opacity,transform]",
         "transition-[opacity,transform]",
-        "duration-700",
-        "ease-out",
+        "duration-[900ms]",
+        "ease-[cubic-bezier(0.22,1,0.36,1)]",
         "motion-reduce:transition-none",
         revealClasses,
         className,

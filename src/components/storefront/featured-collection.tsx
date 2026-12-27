@@ -199,7 +199,7 @@ export default function FeaturedCollection() {
   }
 
   return (
-    <div className="featured-collection featured-collection--editorial">
+    <div className="featured-collection">
       <div className="collection-toolbar">
         <div className="collection-filters" role="group" aria-label="Filter products by category">
           <button
@@ -282,7 +282,7 @@ export default function FeaturedCollection() {
         </div>
       ) : products.length > 0 ? (
         <>
-          <div className="collection-grid kaaru-editorial-grid">
+          <div className="collection-grid">
             {products.map((product, index) => (
               <ProductCard key={product.id} product={product} index={index} />
             ))}

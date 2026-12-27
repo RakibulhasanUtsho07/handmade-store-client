@@ -185,85 +185,113 @@ export default function Home() {
       </section>
 
       <section className="craft-journey" aria-labelledby="craft-journey-title">
-        <div className="craft-journey-grain" aria-hidden="true" />
         <div className="craft-journey-topline">
           <p className="eyebrow"><span className="eyebrow-rule" /> THE KAARU WAY</p>
           <span>THOUGHTFULLY FOUND / 01—03</span>
         </div>
+
         <ScrollReveal className="craft-journey-heading">
-          <div>
-            <h2 id="craft-journey-title">
-              A little more<br />
-              <em>meaning in the everyday.</em>
-            </h2>
-          </div>
+          <h2 id="craft-journey-title">
+            Handmade,<br />
+            <em>with intention.</em>
+          </h2>
           <p>
-            Handmade is not just how something is made. It is the feeling of
-            finding an object with a point of view — and giving it a place in
-            your own story.
+            Good pieces do more than fill a space. They carry the mark of the
+            person who made them, the character of their materials, and the
+            possibility of becoming part of your everyday.
           </p>
         </ScrollReveal>
 
-        <div className="craft-steps">
+        <div className="craft-steps" aria-label="The Kaaru approach to handmade">
           <ScrollReveal className="craft-step-card craft-step-card--material">
-            <span className="craft-step-number">01 / NOTICE</span>
-            <span className="craft-step-symbol craft-step-symbol--material" aria-hidden="true">◌</span>
-            <h3>Look a little closer.</h3>
-            <p>
-              The texture, the shape, the tiny details. Let the things you
-              notice guide what you bring home.
-            </p>
-            <a href="#collection">Explore the collection <span aria-hidden="true">↗</span></a>
+            <div className="craft-step-head">
+              <span className="craft-step-number">01</span>
+              <span className="craft-step-label">THE DETAILS</span>
+            </div>
+            <div className="craft-step-art craft-step-art--material" aria-hidden="true">
+              <span className="craft-step-art-mark">M</span>
+              <span className="craft-step-art-caption">MATERIAL STUDY / 001</span>
+            </div>
+            <div className="craft-step-copy">
+              <h3>Notice what makes it different.</h3>
+              <p>
+                A natural texture. An unexpected shape. The small details that
+                make a piece feel considered, not mass-produced.
+              </p>
+              <a href="#collection">Explore the collection <span aria-hidden="true">↗</span></a>
+            </div>
           </ScrollReveal>
+
           <ScrollReveal className="craft-step-card craft-step-card--maker">
-            <span className="craft-step-number">02 / APPRECIATE</span>
-            <span className="craft-step-symbol craft-step-symbol--maker" aria-hidden="true">✳</span>
-            <h3>Value the human touch.</h3>
-            <p>
-              Every maker sees the world a little differently. That is what
-              gives handmade pieces their own character.
-            </p>
-            <a href="#our-approach">Why handmade <span aria-hidden="true">↗</span></a>
+            <div className="craft-step-head">
+              <span className="craft-step-number">02</span>
+              <span className="craft-step-label">THE MAKER</span>
+            </div>
+            <div className="craft-step-art craft-step-art--maker" aria-hidden="true">
+              <span className="craft-step-art-mark">H</span>
+              <span className="craft-step-art-caption">MADE BY HUMAN HANDS / 002</span>
+            </div>
+            <div className="craft-step-copy">
+              <h3>Feel the human touch.</h3>
+              <p>
+                Behind every handmade object is a maker with their own point
+                of view. That is where its character begins.
+              </p>
+              <a href="#our-approach">Meet the spirit of handmade <span aria-hidden="true">↗</span></a>
+            </div>
           </ScrollReveal>
+
           <ScrollReveal className="craft-step-card craft-step-card--home">
-            <span className="craft-step-number">03 / MAKE IT YOURS</span>
-            <span className="craft-step-symbol craft-step-symbol--home" aria-hidden="true">⌂</span>
-            <h3>Give it a place to belong.</h3>
-            <p>
-              Choose something you will use, keep close, and enjoy as part of
-              the everyday.
-            </p>
-            <a href="#collection">Find your next favourite <span aria-hidden="true">↗</span></a>
+            <div className="craft-step-head">
+              <span className="craft-step-number">03</span>
+              <span className="craft-step-label">YOUR EVERYDAY</span>
+            </div>
+            <div className="craft-step-art craft-step-art--home" aria-hidden="true">
+              <span className="craft-step-art-mark">⌂</span>
+              <span className="craft-step-art-caption">A PLACE TO BELONG / 003</span>
+            </div>
+            <div className="craft-step-copy">
+              <h3>Choose something to keep close.</h3>
+              <p>
+                Find a piece that feels like yours — useful, full of character,
+                and made to live with for a long time.
+              </p>
+              <a href="#collection">Find your next favourite <span aria-hidden="true">↗</span></a>
+            </div>
           </ScrollReveal>
         </div>
+
         <div className="craft-journey-foot">
           <span>GOOD THINGS TAKE A HUMAN TOUCH.</span>
-          <span aria-hidden="true">KAARU · EST. FOR EVERYDAY</span>
+          <span>KAARU / OBJECTS WITH ORIGIN</span>
         </div>
       </section>
 
       <section className="closing-section" id="our-note" aria-labelledby="closing-title">
         <ScrollReveal className="closing-content-reveal">
-        <div className="closing-ornament" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-        <p className="eyebrow">A LITTLE NOTE FROM KAARU</p>
-        <h2 id="closing-title">
-          Bring a little more
-          <br />
-          <em>meaning home.</em>
-        </h2>
-        <p>
-          Find the piece that feels right, make it part of your day, and enjoy
-          knowing there are human hands behind it.
-        </p>
-        <Link className="button-light" href="/register">
-          Come on in <span aria-hidden="true">↗</span>
-        </Link>
+          <div className="closing-main">
+            <p className="eyebrow"><span className="eyebrow-rule" /> A LITTLE NOTE FROM KAARU</p>
+            <h2 id="closing-title">
+              Bring a little more<br />
+              <em>meaning home.</em>
+            </h2>
+          </div>
+          <div className="closing-aside">
+            <p className="closing-description">
+              Find the piece that feels right. Give it a place in your home,
+              make it part of your day, and enjoy knowing there are human
+              hands behind it.
+            </p>
+            <Link className="button-light" href="/products">
+              Explore the collection <span aria-hidden="true">↗</span>
+            </Link>
+            <span className="closing-aside-note">MADE WITH CARE. CHOSEN BY YOU.</span>
+          </div>
         </ScrollReveal>
-        <span className="closing-side-note">FOR THE MAKERS & THE PEOPLE WHO LOVE WHAT THEY MAKE</span>
+        <div className="closing-bottom-line">
+          <span>KAARU — GOOD THINGS, MADE BY PEOPLE.</span>
+          <span>FOR THE MAKERS & THE PEOPLE WHO LOVE WHAT THEY MAKE</span>
+        </div>
       </section>
 
       <footer className="storefront-footer">

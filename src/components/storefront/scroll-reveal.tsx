@@ -58,12 +58,25 @@ export default function ScrollReveal({
     };
   }, []);
 
+  const revealClasses =
+    !isObserving || isVisible
+      ? "translate-y-0 opacity-100"
+      : "translate-y-7 opacity-0";
+
   return (
     <div
       ref={elementRef}
-      className={["home-scroll-reveal", className].filter(Boolean).join(" ")}
-      data-observing={isObserving ? "true" : "false"}
-      data-visible={isVisible ? "true" : "false"}
+      className={[
+        "will-change-[opacity,transform]",
+        "transition-[opacity,transform]",
+        "duration-700",
+        "ease-out",
+        "motion-reduce:transition-none",
+        revealClasses,
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
       {children}
     </div>

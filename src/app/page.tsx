@@ -43,7 +43,7 @@ export default function Home() {
           <div className="group relative isolate min-h-[650px] overflow-hidden bg-[#354132] sm:min-h-[720px] lg:min-h-[790px]">
             <Image
               src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=2200&q=90"
-              alt="A warm, thoughtfully styled home with handmade objects and natural textures"
+              alt="Close-up of clay-covered hands shaping a handmade pot on a pottery wheel"
               fill
               priority
               unoptimized
@@ -174,38 +174,24 @@ export default function Home() {
         aria-labelledby="collection-title"
       >
         <div className="collection-section-content mx-auto max-w-[1440px]">
-          <ScrollReveal
-            className="mb-12 grid grid-cols-1 items-end gap-8 border-b border-[#354132]/15 pb-10 lg:mb-16 lg:grid-cols-12 lg:gap-12 lg:pb-12"
-            direction="up"
-          >
-            <div className="lg:col-span-8">
-              <span className="mb-6 inline-flex items-center gap-3 text-[8px] font-bold tracking-[0.2em] text-[#a26043]">
-                <span className="h-px w-7 bg-[#a26043]" />
-                THE KAARU EDIT / OBJECTS WITH CHARACTER
-              </span>
-              <h2
-                id="collection-title"
-                className="m-0 max-w-[900px] font-[family-name:var(--serif)] text-[clamp(3.2rem,7.2vw,7.1rem)] font-normal leading-[0.84] tracking-[-0.085em] text-[#354132]"
-              >
-                Find your kind
-                <br />
-                of <em className="font-normal text-[#a26043]">beautiful.</em>
-              </h2>
-            </div>
-            <div className="relative flex flex-col justify-between gap-8 border-l border-[#a26043]/50 pl-6 lg:col-span-4 lg:min-h-[220px] lg:pl-8">
-              <p className="m-0 max-w-[390px] text-[12px] leading-[2] text-[#687366] sm:text-[13px]">
-                Little things with a lot of character. Browse the pieces, follow
-                a feeling, and find something that belongs in your everyday.
-              </p>
-              <div className="flex items-end justify-between gap-4 border-t border-[#354132]/15 pt-4">
-                <span className="font-[family-name:var(--serif)] text-[3.7rem] leading-[0.8] tracking-[-0.08em] text-[#a26043]" aria-hidden="true">
-                  01
-                </span>
-                <span className="max-w-[145px] text-right text-[8px] font-bold leading-[1.8] tracking-[0.16em] text-[#85877b]">
-                  SELECTED FOR DAILY LIVING
-                </span>
-              </div>
-            </div>
+          <ScrollReveal className="mb-10 flex flex-col items-center text-center lg:mb-14" direction="up">
+            <span className="mb-5 inline-flex items-center gap-3 text-[8px] font-bold tracking-[0.2em] text-[#a26043]">
+              <span className="h-px w-7 bg-[#a26043]" />
+              THE KAARU EDIT
+              <span className="h-px w-7 bg-[#a26043]" />
+            </span>
+            <h2
+              id="collection-title"
+              className="m-0 max-w-[900px] font-[family-name:var(--serif)] text-[clamp(3.5rem,7vw,7rem)] font-normal leading-[0.88] tracking-[-0.08em] text-[#354132]"
+            >
+              Find your kind
+              <br />
+              of <em className="font-normal text-[#a26043]">beautiful.</em>
+            </h2>
+            <p className="mb-0 mt-6 max-w-[540px] text-[12px] leading-[1.9] text-[#73796e] sm:text-[13px]">
+              Little things with a lot of character. Browse the pieces, follow
+              a feeling, and find something that belongs in your everyday.
+            </p>
           </ScrollReveal>
 
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-y border-[#354132]/15 py-3">
@@ -213,7 +199,7 @@ export default function Home() {
               BROWSE BY FEELING / FILTER BY CATEGORY
             </span>
             <span className="text-[8px] font-semibold tracking-[0.14em] text-[#85877b]">
-              INDEPENDENT MAKERS / EVERYDAY OBJECTS
+              THOUGHTFULLY FOUND / 001—008
             </span>
           </div>
 
@@ -369,213 +355,141 @@ export default function Home() {
       </section>
 
       <section
-        className="relative isolate overflow-hidden bg-[#304238] px-5 py-20 text-[#fff8ed] sm:px-8 sm:py-24 lg:px-[6vw] lg:py-28"
+        className="relative isolate overflow-hidden bg-[#e8ddce] px-5 py-20 text-[#354132] sm:px-8 sm:py-24 lg:px-[6vw] lg:py-28"
         aria-labelledby="craft-journey-title"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-40 -top-44 h-[34rem] w-[34rem] rounded-full border border-[#f0d4b4]/10 [box-shadow:0_0_0_32px_rgba(240,212,180,0.025),0_0_0_68px_rgba(240,212,180,0.018)]"
-        />
+        <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-24 h-[28rem] w-[28rem] rounded-full border border-[#354132]/10 [box-shadow:0_0_0_35px_rgba(53,65,50,0.025),0_0_0_72px_rgba(53,65,50,0.018)]" />
         <div className="relative mx-auto max-w-[1440px]">
-          <div className="mb-12 flex flex-wrap items-center justify-between gap-4 border-b border-white/20 pb-5">
-            <p className="m-0 flex items-center gap-3 text-[8px] font-bold tracking-[0.2em] text-[#edc19d]">
-              <span className="h-px w-7 bg-[#edc19d]" />
+          <ScrollReveal className="mx-auto mb-14 max-w-[920px] text-center lg:mb-20" direction="zoom">
+            <span className="mb-6 inline-flex items-center gap-3 text-[8px] font-bold tracking-[0.2em] text-[#a26043]">
+              <span className="h-px w-7 bg-[#a26043]" />
               THE KAARU WAY
-            </p>
-            <span className="text-[8px] font-semibold tracking-[0.17em] text-white/50">
-              FROM MATERIAL / TO MAKER / TO HOME
+              <span className="h-px w-7 bg-[#a26043]" />
             </span>
-          </div>
-
-          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
-            <ScrollReveal className="lg:col-span-8" direction="left">
-              <p className="mb-5 text-[8px] font-bold tracking-[0.2em] text-white/55">
-                A GOOD OBJECT HAS A JOURNEY
-              </p>
-              <h2
-                id="craft-journey-title"
-                className="m-0 max-w-[970px] font-[family-name:var(--serif)] text-[clamp(3.5rem,7.6vw,7.6rem)] font-normal leading-[0.84] tracking-[-0.085em] text-[#fff8ed]"
-              >
-                Made with hands.
-                <br />
-                <em className="font-normal text-[#e8b895]">Kept close.</em>
-              </h2>
-            </ScrollReveal>
-            <ScrollReveal
-              className="border-l border-[#e8b895]/55 pl-6 lg:col-span-4 lg:pl-8"
-              direction="right"
-              delay={120}
+            <h2
+              id="craft-journey-title"
+              className="m-0 font-[family-name:var(--serif)] text-[clamp(3.5rem,7.8vw,7.4rem)] font-normal leading-[0.84] tracking-[-0.08em] text-[#303a30]"
             >
-              <p className="m-0 max-w-[390px] text-[12px] leading-[2] text-white/70 sm:text-[13px]">
-                A thoughtful piece moves from the character of its material,
-                through the care of its maker, and into the small rituals of
-                everyday life.
-              </p>
+              Three things make
+              <br />
+              a piece <em className="font-normal text-[#a65e43]">matter.</em>
+            </h2>
+            <p className="mx-auto mb-0 mt-6 max-w-[510px] text-[12px] leading-[1.9] text-[#72796d] sm:text-[13px]">
+              Not just what an object looks like — but where it begins, who
+              makes it, and the life it finds with you.
+            </p>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
+            <ScrollReveal className="group relative flex min-h-[360px] flex-col justify-between overflow-hidden border border-[#354132]/10 bg-[#f5f0e6] p-7 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_22px_44px_rgba(53,65,50,0.10)] sm:min-h-[420px] sm:p-9 motion-reduce:transition-none" direction="up" delay={60}>
+              <div className="flex items-start justify-between">
+                <span className="font-[family-name:var(--serif)] text-[4.5rem] leading-none tracking-[-0.08em] text-[#a26043] transition-transform duration-500 group-hover:-translate-y-2">01</span>
+                <span className="mt-2 text-[8px] font-bold tracking-[0.17em] text-[#85877b]">THE BEGINNING</span>
+              </div>
+              <div>
+                <div className="mb-5 h-px w-full bg-[#354132]/15 transition-all duration-500 group-hover:bg-[#a26043]" />
+                <h3 className="m-0 max-w-[300px] font-[family-name:var(--serif)] text-[clamp(2rem,3vw,2.7rem)] font-normal leading-[0.96] tracking-[-0.06em] text-[#354132]">
+                  Honest materials.
+                  <em className="block pt-1 font-normal text-[#a26043]">Natural character.</em>
+                </h3>
+                <p className="mb-0 mt-5 max-w-[340px] text-[11px] leading-[1.9] text-[#72796d]">
+                  It starts with the feel of clay, fibre, wood and the little
+                  imperfections that make each material its own.
+                </p>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal className="group relative flex min-h-[360px] flex-col justify-between overflow-hidden bg-[#a26043] p-7 text-[#fff7eb] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_22px_44px_rgba(103,60,42,0.18)] sm:min-h-[420px] sm:p-9 motion-reduce:transition-none" direction="up" delay={180}>
+              <div className="flex items-start justify-between">
+                <span className="font-[family-name:var(--serif)] text-[4.5rem] leading-none tracking-[-0.08em] text-[#f5d8bd] transition-transform duration-500 group-hover:-translate-y-2">02</span>
+                <span className="mt-2 text-[8px] font-bold tracking-[0.17em] text-white/65">THE HUMAN TOUCH</span>
+              </div>
+              <div>
+                <div className="mb-5 h-px w-full bg-white/30 transition-all duration-500 group-hover:bg-white" />
+                <h3 className="m-0 max-w-[300px] font-[family-name:var(--serif)] text-[clamp(2rem,3vw,2.7rem)] font-normal leading-[0.96] tracking-[-0.06em] text-white">
+                  Made by someone.
+                  <em className="block pt-1 font-normal text-[#f5d8bd]">Not by the thousands.</em>
+                </h3>
+                <p className="mb-0 mt-5 max-w-[340px] text-[11px] leading-[1.9] text-white/78">
+                  Every mark carries a maker’s hand, a point of view and the
+                  time it took to make something well.
+                </p>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal className="group relative flex min-h-[360px] flex-col justify-between overflow-hidden bg-[#354132] p-7 text-[#fffaf1] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_22px_44px_rgba(53,65,50,0.18)] sm:min-h-[420px] sm:p-9 motion-reduce:transition-none" direction="up" delay={300}>
+              <div className="flex items-start justify-between">
+                <span className="font-[family-name:var(--serif)] text-[4.5rem] leading-none tracking-[-0.08em] text-[#d8b795] transition-transform duration-500 group-hover:-translate-y-2">03</span>
+                <span className="mt-2 text-[8px] font-bold tracking-[0.17em] text-white/55">THE EVERYDAY</span>
+              </div>
+              <div>
+                <div className="mb-5 h-px w-full bg-white/25 transition-all duration-500 group-hover:bg-[#d8b795]" />
+                <h3 className="m-0 max-w-[300px] font-[family-name:var(--serif)] text-[clamp(2rem,3vw,2.7rem)] font-normal leading-[0.96] tracking-[-0.06em] text-white">
+                  Chosen by you.
+                  <em className="block pt-1 font-normal text-[#d8b795]">Made to be lived with.</em>
+                </h3>
+                <p className="mb-0 mt-5 max-w-[340px] text-[11px] leading-[1.9] text-white/70">
+                  The right piece becomes part of your home, your habits and
+                  the small rituals that make a place feel yours.
+                </p>
+              </div>
             </ScrollReveal>
           </div>
 
-          <div className="relative mt-16 lg:mt-24">
-            <div
-              aria-hidden="true"
-              className="absolute bottom-10 left-[17px] top-[18px] w-px bg-white/25 lg:bottom-auto lg:left-[16.66%] lg:right-[16.66%] lg:top-[18px] lg:h-px lg:w-auto"
-            />
-            <div className="grid grid-cols-1 gap-9 lg:grid-cols-3 lg:gap-12">
-              <ScrollReveal
-                className="relative border-b border-white/15 pb-8 pl-14 last:border-0 lg:border-0 lg:pb-0 lg:pl-0 lg:pt-[4.5rem]"
-                direction="up"
-                delay={60}
-              >
-                <span className="absolute left-0 top-0 z-10 grid size-9 place-items-center rounded-full border border-[#e8b895] bg-[#304238] font-[family-name:var(--serif)] text-[12px] text-[#f0c8a7] lg:left-1/2 lg:-translate-x-1/2">
-                  01
-                </span>
-                <p className="mb-4 text-[8px] font-bold tracking-[0.18em] text-[#e8b895]">
-                  ORIGIN / MATERIAL
-                </p>
-                <h3 className="m-0 max-w-[330px] font-[family-name:var(--serif)] text-[clamp(2rem,3vw,3rem)] font-normal leading-[0.96] tracking-[-0.06em] text-[#fff8ed]">
-                  Start with what feels true.
-                </h3>
-                <p className="mb-0 mt-5 max-w-[360px] text-[11px] leading-[1.95] text-white/65">
-                  Clay, fibre and timber each bring their own texture, weight
-                  and character before a maker begins.
-                </p>
-                <span className="mt-6 block text-[7px] font-bold tracking-[0.16em] text-white/40">
-                  CLAY / FIBRE / WOOD
-                </span>
-              </ScrollReveal>
-
-              <ScrollReveal
-                className="relative border-b border-white/15 pb-8 pl-14 last:border-0 lg:border-0 lg:pb-0 lg:pl-0 lg:pt-[4.5rem]"
-                direction="up"
-                delay={180}
-              >
-                <span className="absolute left-0 top-0 z-10 grid size-9 place-items-center rounded-full border border-[#e8b895] bg-[#304238] font-[family-name:var(--serif)] text-[12px] text-[#f0c8a7] lg:left-1/2 lg:-translate-x-1/2">
-                  02
-                </span>
-                <p className="mb-4 text-[8px] font-bold tracking-[0.18em] text-[#e8b895]">
-                  PROCESS / MAKER
-                </p>
-                <h3 className="m-0 max-w-[330px] font-[family-name:var(--serif)] text-[clamp(2rem,3vw,3rem)] font-normal leading-[0.96] tracking-[-0.06em] text-[#fff8ed]">
-                  A person leaves their mark.
-                </h3>
-                <p className="mb-0 mt-5 max-w-[360px] text-[11px] leading-[1.95] text-white/65">
-                  Careful work and small variations give every handmade piece
-                  its own expression. No two hands work in quite the same way.
-                </p>
-                <span className="mt-6 block text-[7px] font-bold tracking-[0.16em] text-white/40">
-                  TIME / SKILL / DETAIL
-                </span>
-              </ScrollReveal>
-
-              <ScrollReveal
-                className="relative pl-14 lg:pl-0 lg:pt-[4.5rem]"
-                direction="up"
-                delay={300}
-              >
-                <span className="absolute left-0 top-0 z-10 grid size-9 place-items-center rounded-full border border-[#e8b895] bg-[#304238] font-[family-name:var(--serif)] text-[12px] text-[#f0c8a7] lg:left-1/2 lg:-translate-x-1/2">
-                  03
-                </span>
-                <p className="mb-4 text-[8px] font-bold tracking-[0.18em] text-[#e8b895]">
-                  AFTERLIFE / EVERYDAY
-                </p>
-                <h3 className="m-0 max-w-[330px] font-[family-name:var(--serif)] text-[clamp(2rem,3vw,3rem)] font-normal leading-[0.96] tracking-[-0.06em] text-[#fff8ed]">
-                  Then it becomes part of yours.
-                </h3>
-                <p className="mb-0 mt-5 max-w-[360px] text-[11px] leading-[1.95] text-white/65">
-                  A useful, well-loved object finds a place in your home and
-                  becomes part of the everyday moments that make it yours.
-                </p>
-                <span className="mt-6 block text-[7px] font-bold tracking-[0.16em] text-white/40">
-                  USE / KEEP / PASS ON
-                </span>
-              </ScrollReveal>
-            </div>
-          </div>
-
-          <ScrollReveal
-            className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/20 pt-5 text-[8px] font-bold tracking-[0.16em] text-white/45"
-            direction="up"
-            delay={180}
-          >
-            <span>GOOD MATERIALS. HUMAN HANDS. EVERYDAY LIFE.</span>
-            <Link
-              href="#collection"
-              className="group inline-flex items-center gap-3 text-[#f2c7a5] transition-colors hover:text-white"
-            >
+          <ScrollReveal className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-[#354132]/20 pt-5 text-[8px] font-bold tracking-[0.16em] text-[#85877b]" direction="up" delay={180}>
+            <span>GOOD THINGS TAKE A HUMAN TOUCH.</span>
+            <Link href="#collection" className="group inline-flex items-center gap-3 text-[#53634f] transition-colors hover:text-[#a26043]">
               FIND YOUR PIECE
-              <span className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+              <span className="transition-transform group-hover:translate-x-1">↗</span>
             </Link>
           </ScrollReveal>
         </div>
       </section>
 
       <section
-        className="relative isolate overflow-hidden bg-[#a4573b] px-5 py-20 text-[#fff5e9] sm:px-8 sm:py-24 lg:px-[6vw] lg:py-28"
+        className="relative isolate overflow-hidden bg-[#25372d] px-5 py-24 text-[#fffaf1] sm:px-8 sm:py-28 lg:px-[6vw] lg:py-36"
         id="our-note"
         aria-labelledby="closing-title"
       >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-[0.08em] -top-[0.38em] select-none font-[family-name:var(--serif)] text-[clamp(24rem,48vw,58rem)] leading-none tracking-[-0.14em] text-white/[0.045]"
-        >
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none text-center font-[family-name:var(--serif)] text-[clamp(18rem,48vw,48rem)] leading-none tracking-[-0.15em] text-white/[0.035]">
           K
         </span>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-64 -right-40 h-[36rem] w-[36rem] rounded-full border border-white/15 [box-shadow:0_0_0_34px_rgba(255,255,255,0.025),0_0_0_72px_rgba(255,255,255,0.018)]"
-        />
-        <div className="relative mx-auto max-w-[1440px]">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/25 pb-5 text-[8px] font-bold tracking-[0.19em] text-white/65">
-            <span>ONE LAST THING / KAARU</span>
-            <span>MADE TO BE LIVED WITH</span>
-          </div>
-
-          <div className="grid grid-cols-1 gap-12 py-16 lg:grid-cols-12 lg:gap-14 lg:py-24">
-            <ScrollReveal className="lg:col-span-8" direction="left">
-              <p className="mb-6 flex items-center gap-3 text-[8px] font-bold tracking-[0.2em] text-[#f5d0b0]">
-                <span className="h-px w-7 bg-[#f5d0b0]" />
-                A LITTLE NOTE FROM KAARU
-              </p>
-              <h2
-                id="closing-title"
-                className="m-0 max-w-[1000px] font-[family-name:var(--serif)] text-[clamp(3.8rem,8.8vw,8.8rem)] font-normal leading-[0.82] tracking-[-0.09em] text-[#fff5e9]"
-              >
-                Bring home
-                <br />
-                something
-                <br />
-                <em className="font-normal text-[#f3c5a2]">human.</em>
-              </h2>
-            </ScrollReveal>
-
-            <ScrollReveal
-              className="flex flex-col items-start justify-end border-t border-white/30 pt-8 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-9 lg:pt-0"
-              direction="right"
-              delay={150}
+        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[min(78vw,760px)] w-[min(78vw,760px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.08] [box-shadow:0_0_0_38px_rgba(255,255,255,0.018),0_0_0_82px_rgba(255,255,255,0.012)]" />
+        <div className="relative mx-auto flex min-h-[490px] max-w-[1200px] flex-col items-center justify-center text-center sm:min-h-[560px] lg:min-h-[620px]">
+          <ScrollReveal className="flex flex-col items-center" direction="zoom">
+            <span className="mb-8 inline-flex items-center gap-3 text-[8px] font-bold tracking-[0.22em] text-[#dfbd9b] sm:text-[9px]">
+              <span className="h-px w-7 bg-[#c99470]" />
+              A LITTLE NOTE FROM KAARU
+              <span className="h-px w-7 bg-[#c99470]" />
+            </span>
+            <h2
+              id="closing-title"
+              className="m-0 max-w-[1100px] font-[family-name:var(--serif)] text-[clamp(3.8rem,8vw,8rem)] font-normal leading-[0.85] tracking-[-0.085em] text-[#fffaf1]"
             >
-              <span className="mb-7 h-px w-14 bg-[#f3c5a2]" />
-              <p className="m-0 max-w-[390px] text-[12px] leading-[2] text-white/78 sm:text-[13px]">
-                Find the piece that feels right. Give it a place in your home,
-                make it part of your day, and enjoy knowing there are human
-                hands behind it.
-              </p>
-              <Link
-                href="/products"
-                className="group mt-9 inline-flex min-h-[58px] w-full max-w-[310px] items-center justify-between gap-8 bg-[#fff1df] px-6 text-[10px] font-bold tracking-[0.06em] text-[#74402f] transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_18px_42px_rgba(53,27,18,0.22)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
-              >
-                EXPLORE THE COLLECTION
-                <span className="text-xl font-normal transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
-                  ↗
-                </span>
-              </Link>
-              <span className="mt-8 text-[7px] font-bold tracking-[0.17em] text-white/45">
-                KAARU / GOOD THINGS, MADE BY PEOPLE
+              Bring home
+              <br />
+              something with
+              <br />
+              <em className="font-normal text-[#dfbd9b]">a story.</em>
+            </h2>
+            <p className="mx-auto mb-0 mt-8 max-w-[470px] text-[12px] leading-[1.95] text-white/65 sm:text-[13px]">
+              Find the piece that feels right. Give it a place in your home,
+              make it part of your day, and enjoy knowing there are human
+              hands behind it.
+            </p>
+            <Link
+              href="/products"
+              className="group mt-10 inline-flex min-h-[58px] items-center gap-10 border border-[#e4d0b7] bg-[#e4d0b7] px-6 text-[10px] font-bold tracking-[0.04em] text-[#29372d] transition-all duration-300 hover:-translate-y-1 hover:border-[#fff7eb] hover:bg-[#fff7eb] hover:shadow-[0_18px_42px_rgba(0,0,0,0.2)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
+            >
+              EXPLORE THE COLLECTION
+              <span className="text-xl font-normal transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+                ↗
               </span>
-            </ScrollReveal>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/25 pt-5 text-[7px] font-bold tracking-[0.16em] text-white/45">
+            </Link>
+          </ScrollReveal>
+          <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-4 border-t border-white/20 pt-5 text-[7px] font-bold tracking-[0.16em] text-white/40">
+            <span>KAARU — GOOD THINGS, MADE BY PEOPLE.</span>
             <span>FOR THE MAKERS & THE KEEPERS</span>
-            <span>OBJECTS WITH A STORY</span>
           </div>
         </div>
       </section>
